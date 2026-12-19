@@ -6,9 +6,23 @@ Made by NARBE House. Free and open source (MIT).
 
 ## Fastest start: one prompt
 
-Working on your computer with Claude Code (the Claude desktop app's Code tab, or VS Code)? After you've signed up for GitHub and Claude, paste this:
+1. Download the Claude desktop app (claude.ai/download) and sign in.
+2. Make a new, empty folder on your computer named `Games`. In Claude, open the **Code** tab and pick that folder.
+3. Paste this, with your game's name:
 
-> Make me a new public game repo from the template at https://github.com/NARBEHOUSE/bennyshub-dev, using the GitHub CLI. Help me install and sign in to it if I haven't yet. Name the repo [my-game-name], clone it, open it, then read its AGENTS.md and help me build my game.
+> Download a copy of the game starter kit from https://github.com/NARBEHOUSE/bennyshub-dev into a new folder here called [my-game-name]. Help me install anything that's missing. Then open it, read its AGENTS.md, and run the starter game so I can play it.
+
+You build and play on your own computer. Nothing goes online until you choose to share.
+
+## When you're ready to share
+
+You'll need a free GitHub account (github.com). Then paste these, one at a time:
+
+> Help me connect you to my GitHub account so you can upload my games. Install anything that's missing.
+
+> Create a new public repo on my GitHub called [my-game-name], upload this game to it, and turn on GitHub Pages. Then give me the link to play it.
+
+Post the link in the NARBE Discord if you'd like NARBE House to take a look.
 
 ## Start a new game by hand
 
