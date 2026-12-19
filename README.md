@@ -4,7 +4,13 @@ Everything you need to build a switch-accessible game for [Benny's Hub](https://
 
 Made by NARBE House. Free and open source (MIT).
 
-## Start a new game
+## Fastest start: one prompt
+
+Working on your computer with Claude Code (the Claude desktop app's Code tab, or VS Code)? After you've signed up for GitHub and Claude, paste this:
+
+> Make me a new public game repo from the template at https://github.com/NARBEHOUSE/bennyshub-dev, using the GitHub CLI. Help me install and sign in to it if I haven't yet. Name the repo [my-game-name], clone it, open it, then read its AGENTS.md and help me build my game.
+
+## Start a new game by hand
 
 1. On this page, click **Use this template** > **Create a new repository**. Name it after your game (lowercase, with dashes, like `feed-the-monster`) and make it **Public**.
 2. Pick how you want to work:
