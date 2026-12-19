@@ -114,6 +114,7 @@ If the person wants richer graphics, use a JavaScript game library: **Three.js**
 
 ## How to work
 
+- The person doesn't need to know anything about switch access or therapy. When an idea would be hard to play with one or two switches (timing, aiming, holding, too many choices), push back kindly: explain the problem in plain words, ask how they'd like it to work, and suggest switch-friendly ways to do it (see `hub-reference/ACCESSIBILITY.md` sections 3, 4 and 9).
 - Plan first and show the plan before big changes.
 - One change at a time, then run it so the person can play it.
 - To run it: start a local web server in this folder (for example `python -m http.server 8000`) and give them `http://localhost:8000`. Opening `index.html` straight from a file won't work.
