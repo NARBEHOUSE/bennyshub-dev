@@ -1,6 +1,6 @@
 # Sharing your game
 
-1. **Save it to GitHub.** Ask your AI assistant: "Commit and push my changes." (If you built on the web, it's already there.)
+1. **Save it to GitHub.** Ask your AI assistant: "Upload my game to GitHub." It leaves out the `demo/` folder, so only your game goes up.
 2. **Turn on GitHub Pages.** On GitHub, open your game's repo, then Settings > Pages. Under "Branch," pick `main` and `/ (root)`, then Save.
 3. **Wait a few minutes,** then open `https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/`.
 4. **Play the live link** with Space and Enter only. Go through `CHECKLIST.md` one more time.

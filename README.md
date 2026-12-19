@@ -10,7 +10,7 @@ Made by NARBE House. Free and open source (MIT).
 2. Make a new, empty folder on your computer named `Games`. In Claude, open the **Code** tab and pick that folder.
 3. Paste this, with your game's name:
 
-> Download a copy of the game starter kit from https://github.com/NARBEHOUSE/bennyshub-dev into a new folder here called [my-game-name]. Help me install anything that's missing. Then open it, read its AGENTS.md, and run the starter game so I can play it.
+> Download a copy of the game starter kit from https://github.com/NARBEHOUSE/bennyshub-dev into a new folder here called [my-game-name]. Help me install anything that's missing. Then open it, read its AGENTS.md, and run the demo game so I can play it.
 
 You build and play on your own computer. Nothing goes online until you choose to share.
 
@@ -20,7 +20,7 @@ You'll need a free GitHub account (github.com). Then paste these, one at a time:
 
 > Help me connect you to my GitHub account so you can upload my games. Install anything that's missing.
 
-> Create a new public repo on my GitHub called [my-game-name], upload this game to it, and turn on GitHub Pages. Then give me the link to play it.
+> Create a new public repo on my GitHub called [my-game-name], upload this game to it (leave out the demo folder), and turn on GitHub Pages. Then give me the link to play it.
 
 Post the link in the NARBE Discord if you'd like NARBE House to take a look.
 
@@ -45,7 +45,7 @@ Post the link in the NARBE Discord if you'd like NARBE House to take a look.
 Read GAME.md yourself before the next step. Fixing a sentence now saves an hour of fixing code later.
 
 **3. Build**
-> Turn the starter game into the smallest playable version of GAME.md. Plan first and show me the plan. Then run it so I can play.
+> Build the smallest playable version of GAME.md, using the demo as the pattern. Plan first and show me the plan. Then run it so I can play.
 
 After that, keep going one change at a time: play it, tell Claude what felt wrong in plain words, repeat.
 
@@ -65,7 +65,8 @@ Use only Space and Enter. Space moves, Enter picks. Then try it with Auto Scan o
 | `GAME.md` | Your game's design. You fill it in with your assistant. |
 | `CHECKLIST.md` | Test before you share. |
 | `PUBLISH.md` | How to put your game online and send it to us. |
-| `index.html`, `css/`, `js/` | The starter game: a copy of NARBE Magic Button, a complete hub game that already follows every rule. You turn it into yours. |
+| `index.html` | Where your new game goes. Claude builds it here. |
+| `demo/` | NARBE Magic Button, a complete hub game that follows every rule. Play it first; Claude uses it as the pattern. It's left out when you upload. |
 | `hub-reference/` | A read-only snapshot of the hub's rulebook and shared scripts, so your assistant understands what it's plugging into. Not loaded by the game. |
 
 ## Questions

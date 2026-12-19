@@ -108,16 +108,22 @@ if (window.parent && window.parent !== window) {
 
 If the person wants richer graphics, use a JavaScript game library: **Three.js** for 3D (Benny's Fish Mystery is built with it) or **Phaser** for 2D. Load it from a CDN or a copy in the game's own folder, explain the choice in plain words, and keep every rule above: the library draws the game, the hub's shared files still handle scanning and speech. Recorded voiceover (for example from ElevenLabs) goes through `SafeAudio` as audio files.
 
-## The starter game
+## The demo and the new game
 
-`index.html`, `css/` and `js/` are a copy of **NARBE Magic Button**, a complete hub game that already follows every rule: menus, settings, pause, I Need Help, scan-to-pause, exit to the hub. Turn it into the game in `GAME.md`. Keep `js/input.js`'s scanning approach; change the screens, scenes and sounds. Rename the title and the `NMB` namespace when the new game takes shape.
+- `demo/` is **NARBE Magic Button**, a complete hub game that already follows every rule: menus, settings, pause, I Need Help, scan-to-pause, exit to the hub. It's the demo to play first and the pattern to copy. Play it at `http://localhost:8000/demo/`.
+- Build the person's new game at the top level of this folder: `index.html`, `css/`, `js/`. Copy what you need from `demo/` (especially `demo/js/input.js`'s scanning approach and the shared-file `<script>` tags in `demo/index.html`) and change the screens, scenes, sounds and names.
+- `demo/` is not part of their game. Never upload it. Before uploading, delete `demo/` (it can always be downloaded again from bennyshub-dev).
+
+## What gets uploaded
+
+When the person shares their game, their new repo gets the game (`index.html`, `css/`, `js/`, any assets) plus `AGENTS.md`, `CLAUDE.md`, `GAME.md` and `LICENSE`, so anyone who edits it later follows the same rules. Leave out `demo/`, `hub-reference/`, `CHECKLIST.md`, `PUBLISH.md` and the README's kit instructions (replace the README with a short one about their game).
 
 ## How to work
 
 - The person doesn't need to know anything about switch access or therapy. When an idea would be hard to play with one or two switches (timing, aiming, holding, too many choices), push back kindly: explain the problem in plain words, ask how they'd like it to work, and suggest switch-friendly ways to do it (see `hub-reference/ACCESSIBILITY.md` sections 3, 4 and 9).
 - Plan first and show the plan before big changes.
 - One change at a time, then run it so the person can play it.
-- To run it: start a local web server in this folder (for example `python -m http.server 8000`) and give them `http://localhost:8000`. Opening `index.html` straight from a file won't work.
+- To run it: start a local web server in this folder (for example `python -m http.server 8000`) and give them `http://localhost:8000` (the new game) or `http://localhost:8000/demo/` (the demo). Opening `index.html` straight from a file won't work.
 - Test with Space and Enter only, then with Auto Scan on.
 - Before publishing, go through `CHECKLIST.md` and check the game against `hub-reference/ACCESSIBILITY.md`.
 - Ask before changing how the game plays.
