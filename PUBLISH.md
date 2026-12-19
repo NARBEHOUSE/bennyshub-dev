@@ -4,7 +4,7 @@
 2. **Turn on GitHub Pages.** On GitHub, open your game's repo, then Settings > Pages. Under "Branch," pick `main` and `/ (root)`, then Save.
 3. **Wait a few minutes,** then open `https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/`.
 4. **Play the live link** with Space and Enter only. Go through `CHECKLIST.md` one more time.
-5. **Send the link to NARBE House** at connect@narbehouse.com so it can be added to Benny's Hub and SwitchedGames.
+5. **Share the link in the NARBE Discord** if you'd like NARBE House to take a look. Your game stays on your own GitHub (keep it public). NARBE House checks that it works with the Benny's Hub core and makes any changes needed before adding it to the hub.
 
 Every game made for the hub stays free and open source.
 
