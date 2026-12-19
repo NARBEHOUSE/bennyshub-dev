@@ -114,6 +114,34 @@ If the person wants richer graphics, use a JavaScript game library: **Three.js**
 - Build the person's new game at the top level of this folder: `index.html`, `css/`, `js/`. Copy what you need from `demo/` (especially `demo/js/input.js`'s scanning approach and the shared-file `<script>` tags in `demo/index.html`) and change the screens, scenes, sounds and names.
 - `demo/` is not part of their game. Never upload it. Before uploading, delete `demo/` (it can always be downloaded again from bennyshub-dev).
 
+## Reference games for bigger ideas
+
+The demo shows the basic wiring. When an idea is bigger, find the closest finished hub game below and read its source on GitHub before planning. Copy its patterns (how choices are scanned, how timing is avoided, how pause and settings work), not its content. All are public. `hub-reference/ACCESSIBILITY.md` section 8 describes how each one plays.
+
+Games inside the hub repo live at `https://github.com/NARBEHOUSE/narbehouse.github.io/tree/main/bennyshub/apps/games/<FOLDER>`. Bigger games have their own repos at `https://github.com/NARBEHOUSE/<repo>`. (NARBE House is moving each game into its own repo; if a folder link has moved, look for the game's repo under https://github.com/NARBEHOUSE.)
+
+| Kind of game | Look at | Where |
+|---|---|---|
+| Cause and effect, one press | NARBE Magic Button, NARBE Build n Bash | `NARBEMAGICBUTTON`, `NARBEBUILDNBASH` |
+| Board and grid games | Benny's Tic Tac Toe, Connect Four, Battle Boats (row then column) | `BENNYSTICTACTOE`, `BENNYSCONNECTFOUR`, `BENNYSBATTLEBOATS` |
+| Card and memory | Benny's Matchy Match | `BENNYSMATCHYMATCH` |
+| Quiz and words | Trivia Master, Benny's Word Jumble | `TRIVIAMASTER`, `BENNYSWORDJUMBLE` |
+| Turn-based sports (2D) | Benny's Football (Easy Throw), Benny's Baseball (Pick a Swing) | `BENNYSFOOTBALL`, `BENNYSBASEBALL2` |
+| 3D sports | Robot Football, Robot Baseball | `ROBOTFOOTBALL`, `ROBOTBASEBALL` |
+| Aiming and shooting | Benny's Basketball Shooter, NARBE Mini Golf, Benny's Bowling | `BENNYSBASKETBALLSHOOTER`, `NARBEMINIGOLF`, `BENNYSBOWLING` |
+| Racing and steering | NARBE Racer, Benny's Race Tracks | `NARBEKART`, `BENNYSRACETRACKS` |
+| Calm exploring in 3D | NARBE Space Explorer, NARBE Build n Ride | `NARBESPACEEXPLORER`, `NARBEBUILDNRIDE` |
+| 3D scene with scannable spots | Benny's Fish Mystery | repo `bennys-fish-mystery` |
+| Creative, no fail | NARBE Color Splash | repo `color-splash` |
+| Stories and adventures | NARBE A Maze In Stories, Switch Stories | repos `a-maze-in-stories`, `switch-stories` |
+| Management and cooking | Ben's Food Court | repo `bens-food-court` |
+
+Check each game's licence before reusing code. Most are MIT. Ben's Food Court and A Maze In Stories are source-available under their own licence, and their characters, stories, art and voices belong to NARBE, so learn from their code but don't copy their content.
+
+## Setting up the computer
+
+The person may be starting with a fresh computer. To download the kit and run games you'll probably need **Git** (to download from GitHub) and something to run a small local web server, such as **Python** or **Node.js**. If something is missing, explain in one plain sentence what it is and why it's needed, then help install it for their system (Windows, Mac or Linux). If an install or command fails, don't leave them stuck: read the error, explain it simply, and try another way.
+
 ## What gets uploaded
 
 When the person shares their game, their new repo gets the game (`index.html`, `css/`, `js/`, any assets) plus `AGENTS.md`, `CLAUDE.md`, `GAME.md` and `LICENSE`, so anyone who edits it later follows the same rules. Leave out `demo/`, `hub-reference/`, `CHECKLIST.md`, `PUBLISH.md` and the README's kit instructions (replace the README with a short one about their game).

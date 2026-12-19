@@ -14,6 +14,13 @@ Made by NARBE House. Free and open source (MIT).
 
 You build and play on your own computer. Nothing goes online until you choose to share.
 
+**What might get installed.** If your computer doesn't have them yet, Claude will ask to install:
+- **Git**, to download the kit from GitHub.
+- **Python** (or Node.js), to run your game on your computer so you can play it.
+- Later, only if you share your game: the **GitHub CLI**, GitHub's tool for uploading.
+
+Click Allow when Claude asks. If anything goes wrong, tell Claude what happened ("That didn't work, help me fix it") and it will troubleshoot with you.
+
 ## When you're ready to share
 
 You'll need a free GitHub account (github.com). Then paste these, one at a time:
