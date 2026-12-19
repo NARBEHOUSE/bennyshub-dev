@@ -53,6 +53,15 @@ The files in `hub-reference/` are a **read-only snapshot** for you to read and u
 - Rows you step into loop, with a spoken Back stop at the end.
 - Don't add your own debounce or minimum press length.
 
+**Make the game itself scannable:**
+- Where you can, the choices are things in the game scene, not just menu buttons. In Benny's Fish Mystery the casting spots on the water light up and get scanned, so the player sees what they're choosing.
+- Every switch action also has an on-screen button for touch and mouse. In Benny's Football, the left and right buttons work by touch or with the two switches.
+
+**Independent play:**
+- The player gets in and out alone: from the hub, into the game, into pause, and back to the hub.
+- Never only a hold. Some players can't hold a switch. Pause and Exit are always choices you can scan to; holding Enter is only a shortcut.
+- Auto Scan must always work: the highlight moves through the choices by itself and one switch picks.
+
 **Choices, not reflexes:**
 - No timing, reflexes or held presses as the *only* way through. If something is timed, keep the decision and drop the execution (pick the receiver, the game throws at ideal power).
 - Keep each screen to about five or six choices.
@@ -94,6 +103,10 @@ if (window.parent && window.parent !== window) {
 - Depth comes from choices with different outcomes, not plain cause and effect alone.
 - Balance what the player chooses with what the game plays for them. Early versions of Benny's Baseball auto-played too much.
 - Skip team building, stats and tuning dials. Get straight to the game.
+
+## Better visuals
+
+If the person wants richer graphics, use a JavaScript game library: **Three.js** for 3D (Benny's Fish Mystery is built with it) or **Phaser** for 2D. Load it from a CDN or a copy in the game's own folder, explain the choice in plain words, and keep every rule above: the library draws the game, the hub's shared files still handle scanning and speech. Recorded voiceover (for example from ElevenLabs) goes through `SafeAudio` as audio files.
 
 ## The starter game
 
