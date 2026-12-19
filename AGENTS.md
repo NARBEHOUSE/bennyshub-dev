@@ -1,0 +1,113 @@
+# Building a Benny's Hub game
+
+You are helping someone build a switch-accessible game for Benny's Hub (bennyshub.com). Many of the people using this repo have never written code. Explain in plain words, make small changes, and run the game so they can play each change.
+
+Read this file first. Then read `GAME.md` (the design for this game) and, when you need detail, `hub-reference/ACCESSIBILITY.md` (the hub's full rulebook). If this file and the rulebook ever disagree, the rulebook wins.
+
+## The one test
+
+Can the player get from the hub, into this game, through every menu, into play, into pause, into settings, and back to the hub, **alone, with one switch**? If not anywhere along that path, it's a bug, and a worse bug than a crash.
+
+## How switches reach the game
+
+- Switch 1 sends **Space**. Switch 2 sends **Enter**. Nothing else. There is no third key: no Escape, arrows or letters.
+- Two-switch mode (Auto Scan off, the default): Space moves the highlight, Enter selects.
+- One-switch mode (Auto Scan on): the highlight moves by itself every 1 to 5 seconds, Enter selects.
+- Act on **release**, never on keydown, for menu choices. A press can last four seconds.
+- Mouse and touch must also work on every control (caregivers, touch users, and iOS Switch Control users who send taps, not keys).
+
+## Use the hub's shared files. Never copy them into the game.
+
+The game loads these live from Benny's Hub, in this order, before any game script. `index.html` already does this; keep the order.
+
+```html
+<script src="https://narbehouse.github.io/bennyshub/shared/safe-audio.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/platform.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/scan-status-badge.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/choice-scan.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/choice-scan-adapter.js"></script>
+<link rel="stylesheet" href="https://narbehouse.github.io/bennyshub/shared/scan-status-badge.css">
+<script src="https://narbehouse.github.io/bennyshub/shared/voice-manager.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/communication-channel.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/communication-speech.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/scan-manager.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/ios-audio-fix.js"></script>
+```
+
+What each gives you (full details in `hub-reference/ACCESSIBILITY.md` section 5, and the source in `hub-reference/shared/`):
+
+| Global | Use it for |
+|---|---|
+| `NarbeScanManager` | Auto Scan, scan speed, parking, Space brake, wait-for-speech. The player's settings, shared across every hub game. Subscribe to changes; don't poll. |
+| `NarbeChoiceScanAdapter` | The easy way to make a scannable menu: give it items with `id`, `label` and `element`, plus `onHighlight` and `onSelect`. |
+| `NarbeVoiceManager` | All speech. `speak(text)`. It owns the voice and TTS on/off; never keep your own copy. |
+| `SafeAudio` | Sound effects. `SafeAudio.preload('select')` with no URL gives a built-in sound. Never use the Web Audio API. |
+| `NarbeCommunicationSpeech` | The "I need help" message in the pause menu: `help()`. |
+
+The files in `hub-reference/` are a **read-only snapshot** for you to read and understand. Never load them from the game and never edit them. The live files above are the real ones.
+
+## Rules every game follows
+
+**Scanning (handled by the shared files if you use the adapter):**
+- Every menu starts with a blank "park" step (-1) with nothing highlighted.
+- Rows you step into loop, with a spoken Back stop at the end.
+- Don't add your own debounce or minimum press length.
+
+**Choices, not reflexes:**
+- No timing, reflexes or held presses as the *only* way through. If something is timed, keep the decision and drop the execution (pick the receiver, the game throws at ideal power).
+- Keep each screen to about five or six choices.
+- Anything that moves by itself gets a speed setting, defaulted to slow.
+- Prefer turn-based and stepwise play. Offer a no-fail mode where it fits.
+
+**Speech:**
+- Speak on highlight, on selection, on outcomes and on errors. Short and meaningful.
+- Speech never blocks input.
+
+**Looks:**
+- High contrast, big targets (64 px or more), a highlight that changes thickness as well as color. Never show state with color alone.
+
+**Players are not children** unless the game is meant for children. Adapt the access, not the dignity.
+
+## The standard shape of a game
+
+Match this. A player who learns one hub game has learned them all.
+
+1. **Main menu:** Play, mode choices, How to Play, Settings, Exit Game.
+2. **Settings** (from the main menu and from pause), in this order: Text to Speech, Voice, game-specific options, Auto Scan (`On: One Switch` / `Off: Two Switches`), Scan Speed (1 to 5 s, default 2 s), Sound Effects, Reset Progress (two-step confirm), Back.
+3. **Pause:** reachable by scanning to a Pause choice (preferred for new games), plus Continue, Restart, Settings, I Need Help, Main Menu, Exit Game.
+4. **Basic and Advanced:** Basic is the default and keeps settings few and simple. Advanced adds control.
+5. **Save progress** to `localStorage` as it happens.
+6. **Exit Game** returns to the hub:
+
+```js
+if (window.parent && window.parent !== window) {
+  window.parent.postMessage({ action: 'focusBackButton' }, '*');
+} else {
+  window.location.href = 'https://narbehouse.github.io/bennyshub/';
+}
+```
+
+7. **Warn before a one-way door:** anything a switch user can't get back from (a mouse-only editor, leaving the site) needs a spoken warning dialog, with Cancel first.
+
+## Design lessons from Ben
+
+- Depth comes from choices with different outcomes, not plain cause and effect alone.
+- Balance what the player chooses with what the game plays for them. Early versions of Benny's Baseball auto-played too much.
+- Skip team building, stats and tuning dials. Get straight to the game.
+
+## The starter game
+
+`index.html`, `css/` and `js/` are a copy of **NARBE Magic Button**, a complete hub game that already follows every rule: menus, settings, pause, I Need Help, scan-to-pause, exit to the hub. Turn it into the game in `GAME.md`. Keep `js/input.js`'s scanning approach; change the screens, scenes and sounds. Rename the title and the `NMB` namespace when the new game takes shape.
+
+## How to work
+
+- Plan first and show the plan before big changes.
+- One change at a time, then run it so the person can play it.
+- To run it: start a local web server in this folder (for example `python -m http.server 8000`) and give them `http://localhost:8000`. Opening `index.html` straight from a file won't work.
+- Test with Space and Enter only, then with Auto Scan on.
+- Before publishing, go through `CHECKLIST.md` and check the game against `hub-reference/ACCESSIBILITY.md`.
+- Ask before changing how the game plays.
+
+## Keeping the snapshot fresh
+
+`hub-reference/` was copied from NARBEHOUSE/narbehouse.github.io on 2026-12-18. If the hub changes, refresh it from https://github.com/NARBEHOUSE/narbehouse.github.io/tree/main/bennyshub (ACCESSIBILITY.md and shared/).
