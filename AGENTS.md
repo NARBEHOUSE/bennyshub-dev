@@ -118,19 +118,19 @@ If the person wants richer graphics, use a JavaScript game library: **Three.js**
 
 The demo shows the basic wiring. When an idea is bigger, find the closest finished hub game below and read its source on GitHub before planning. Copy its patterns (how choices are scanned, how timing is avoided, how pause and settings work), not its content. All are public. `hub-reference/ACCESSIBILITY.md` section 8 describes how each one plays.
 
-Games inside the hub repo live at `https://github.com/NARBEHOUSE/narbehouse.github.io/tree/main/bennyshub/apps/games/<FOLDER>`. Bigger games have their own repos at `https://github.com/NARBEHOUSE/<repo>`. (NARBE House is moving each game into its own repo; if a folder link has moved, look for the game's repo under https://github.com/NARBEHOUSE.)
+Every game has its own public repo at `https://github.com/NARBEHOUSE/<repo>`, served at `https://narbehouse.github.io/<repo>/`. The hub itself (shared scripts, tools, `ACCESSIBILITY.md`) is https://github.com/NARBEHOUSE/bennyshub.
 
 | Kind of game | Look at | Where |
 |---|---|---|
-| Cause and effect, one press | NARBE Magic Button, NARBE Build n Bash | `NARBEMAGICBUTTON`, `NARBEBUILDNBASH` |
-| Board and grid games | Benny's Tic Tac Toe, Connect Four, Battle Boats (row then column) | `BENNYSTICTACTOE`, `BENNYSCONNECTFOUR`, `BENNYSBATTLEBOATS` |
-| Card and memory | Benny's Matchy Match | `BENNYSMATCHYMATCH` |
-| Quiz and words | Trivia Master, Benny's Word Jumble | `TRIVIAMASTER`, `BENNYSWORDJUMBLE` |
-| Turn-based sports (2D) | Benny's Football (Easy Throw), Benny's Baseball (Pick a Swing) | `BENNYSFOOTBALL`, `BENNYSBASEBALL2` |
-| 3D sports | Robot Football, Robot Baseball | `ROBOTFOOTBALL`, `ROBOTBASEBALL` |
-| Aiming and shooting | Benny's Basketball Shooter, NARBE Mini Golf, Benny's Bowling | `BENNYSBASKETBALLSHOOTER`, `NARBEMINIGOLF`, `BENNYSBOWLING` |
-| Racing and steering | NARBE Racer, Benny's Race Tracks | `NARBEKART`, `BENNYSRACETRACKS` |
-| Calm exploring in 3D | NARBE Space Explorer, NARBE Build n Ride | `NARBESPACEEXPLORER`, `NARBEBUILDNRIDE` |
+| Cause and effect, one press | NARBE Magic Button, NARBE Build n Bash | repos `magic-button`, `build-n-bash` |
+| Board and grid games | Benny's Tic Tac Toe, Connect Four, Battle Boats (row then column) | repos `bennys-tic-tac-toe`, `bennys-connect-four`, `bennys-battle-boats` |
+| Card and memory | Benny's Matchy Match | repo `bennys-matchy-match` |
+| Quiz and words | Trivia Master, Benny's Word Jumble | repos `trivia-master`, `bennys-word-jumble` |
+| Turn-based sports (2D) | Benny's Football (Easy Throw), Benny's Baseball (Pick a Swing) | repos `bennys-football`, `bennys-baseball` |
+| 3D sports | Robot Football, Robot Baseball | repos `robot-football`, `robot-baseball` |
+| Aiming and shooting | Benny's Basketball Shooter, NARBE Mini Golf, Benny's Bowling | repos `bennys-basketball`, `mini-golf`, `bennys-bowling` |
+| Racing and steering | NARBE Racer, Benny's Race Tracks | repos `narbe-racer`, `bennys-race-tracks` |
+| Calm exploring in 3D | NARBE Space Explorer, NARBE Build n Ride | repos `space-explorer`, `build-n-ride` |
 | 3D scene with scannable spots | Benny's Fish Mystery | repo `bennys-fish-mystery` |
 | Creative, no fail | NARBE Color Splash | repo `color-splash` |
 | Stories and adventures | NARBE A Maze In Stories, Switch Stories | repos `a-maze-in-stories`, `switch-stories` |
@@ -158,4 +158,4 @@ When the person shares their game, their new repo gets the game (`index.html`, `
 
 ## Keeping the snapshot fresh
 
-`hub-reference/` was copied from NARBEHOUSE/narbehouse.github.io on 2026-12-18. If the hub changes, refresh it from https://github.com/NARBEHOUSE/narbehouse.github.io/tree/main/bennyshub (ACCESSIBILITY.md and shared/).
+`hub-reference/` was copied from the hub on 2026-12-18, when the hub still lived in NARBEHOUSE/narbehouse.github.io; a few file paths in it still use the old `apps/games/<FOLDER>` layout. If the hub changes, refresh it from https://github.com/NARBEHOUSE/bennyshub (ACCESSIBILITY.md and shared/).
