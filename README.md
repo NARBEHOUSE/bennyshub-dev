@@ -78,4 +78,4 @@ Use only Space and Enter. Space moves, Enter picks. Then try it with Auto Scan o
 
 ## Questions
 
-Email connect@narbehouse.com.
+Email narbehousellc@gmail.com.
