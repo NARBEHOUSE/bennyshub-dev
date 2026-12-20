@@ -1,6 +1,6 @@
 # hub-reference (read-only)
 
-A snapshot of Benny's Hub's rulebook and shared scripts, copied from NARBEHOUSE/narbehouse.github.io (`bennyshub/`) on 2026-12-18, commit ead1ca2.
+A snapshot of Benny's Hub's rulebook and shared scripts, copied from NARBEHOUSE/bennyshub on 2026-12-19, commit 92789bb.
 
 - `ACCESSIBILITY.md`: the hub's full build rules. The authority on anything AGENTS.md doesn't cover.
 - `shared/`: the scanning, voice and sound scripts every hub game uses.

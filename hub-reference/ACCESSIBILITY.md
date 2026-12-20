@@ -186,7 +186,7 @@ Auto Scan defaults to **off** and 2000 ms
 ### In‑game, the same two schemes apply
 
 This is where games differ most, and where the design work is. Race Tracks is
-the clearest worked example (`apps/games/BENNYSRACETRACKS/js/ui.js`):
+the clearest worked example (`js/ui.js` in the `bennys-race-tracks` repo):
 
 - **Two‑switch:** hold Space to steer left, hold Enter to steer right.
 - **One‑switch:** hold Enter to move in the direction currently armed; releasing
@@ -269,7 +269,7 @@ Apps retain their existing local Auto, voice and speed controls backed by the ma
 
 ## 5. Shared modules
 
-All live in `bennyshub/shared/`. Load `platform.js`, `scan-status-badge.js` and `choice-scan.js` before the managers and app code. Load `choice-scan-adapter.js` before an app bridge that uses it. Retain existing SafeAudio ordering.
+All live in the hub's `shared/` folder; a game loads them by root path (`/bennyshub/shared/...`). Load `platform.js`, `scan-status-badge.js` and `choice-scan.js` before the managers and app code. Load `choice-scan-adapter.js` before an app bridge that uses it. Retain existing SafeAudio ordering.
 
 ### `scan-manager.js` — `window.NarbeScanManager`
 
@@ -351,22 +351,23 @@ never a blank black box.
 
 ## 6. How the hub itself works
 
-`bennyshub/index.html` is the front door, and it is scanned with the same two
+The hub's `index.html` (https://narbehouse.github.io/bennyshub/) is the front door, and it is scanned with the same two
 keys as everything else.
 
 **Structure:** Home → Games *or* Tools → (optional Genre filter) → paginated
 grid, **9 items per page** → launch.
 
 **Games and tools are data, not markup.** The grid is built at runtime from
-`apps/games/games.json` and `apps/tools/tools.json`. Adding a game means adding
-a JSON entry — you do not hand‑write cards:
+`apps/games/games.json` and `apps/tools/tools.json`. Each game lives in its own
+repo, published at `/<repo>/`; adding a game means adding a JSON entry that
+points there — you do not hand‑write cards:
 
 ```json
 {
   "id": "bennysracetracks",
   "title": "Benny's Race Tracks",
   "description": "A 3D racing game you steer with a single switch...",
-  "path": "apps/games/BENNYSRACETRACKS/index.html",
+  "path": "/bennys-race-tracks/",
   "image": "images/games/bennysracetrack.png",
   "genres": ["Racing", "Arcade"]
 }
@@ -407,7 +408,7 @@ or difficulty choices, **How to Play**, **Settings**, **Exit Game**.
 Reachable from the main menu, and again from the pause menu — because a scan
 speed that turns out to be too fast has to be fixable *without abandoning the
 round*. The canonical set, in this order
-(`apps/games/BENNYSRACETRACKS/js/ui.js` is the reference):
+(`js/ui.js` in the `bennys-race-tracks` repo is the reference):
 
 | Item | Values |
 | --- | --- |
@@ -870,7 +871,7 @@ and Main Menu inside the pause menu. Both builds match.
 
 **P3GL's pause hold varies by control scheme:** it takes **2 s** with Auto Scan
 on and **5 s** with it off (`holdToPause()` in
-`apps/games/BENNYSPEGGLE/js/game.js`). These values apply when the before-shot
+`js/game.js` in the `bennys-p3gl` repo). These values apply when the before-shot
 choice is off. A player who cannot hold can enable **Before Each Shot: Choose
 Play or Pause**. Ballista's manual-aim hold is another exception to a five-second
 pause assumption; there is no universal duration to promise in player hints.
@@ -981,9 +982,9 @@ what is already here, these are internal candidates. Neither alternatives nor ho
 
 Source is MIT (see `LICENSE`). Individual adapted games may carry their own
 licence — Benny's Bowling is GPLv3, inherited from the original project it was
-built on. Check the game folder before you reuse it. Chasing Rainbows' name, rules text and
+built on. Check the game's repo before you reuse it. Chasing Rainbows' name, rules text and
 card art belong to Inclusive Imagination LLC and are not covered by the MIT licence at all
-(`apps/games/CHASINGRAINBOWS/NOTICE.md`). Ben's Food Court and NARBE A Maze In Stories are not
+(`NOTICE.md` in the `chasing-rainbows` repo). Ben's Food Court and NARBE A Maze In Stories are not
 MIT either: each lives in its own repository (NARBEHOUSE/bens-food-court,
 NARBEHOUSE/a-maze-in-stories) and is free to play and source-available under its own community
 license (`LICENSE.md` there). Their code may be used in free projects and forked on GitHub;

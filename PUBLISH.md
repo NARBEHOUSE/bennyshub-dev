@@ -10,7 +10,7 @@ Every game made for the hub stays free and open source.
 
 ## For NARBE House: adding a game to the hub
 
-Games hosted under NARBEHOUSE get an entry in `bennyshub/apps/games/games.json`:
+Games hosted under NARBEHOUSE get their own repo, published at `/<repo>/`, and an entry in `apps/games/games.json` in the NARBEHOUSE/bennyshub repo:
 
 ```json
 {

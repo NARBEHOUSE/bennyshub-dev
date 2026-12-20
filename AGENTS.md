@@ -158,4 +158,4 @@ When the person shares their game, their new repo gets the game (`index.html`, `
 
 ## Keeping the snapshot fresh
 
-`hub-reference/` was copied from the hub on 2026-12-18, when the hub still lived in NARBEHOUSE/narbehouse.github.io; a few file paths in it still use the old `apps/games/<FOLDER>` layout. If the hub changes, refresh it from https://github.com/NARBEHOUSE/bennyshub (ACCESSIBILITY.md and shared/).
+`hub-reference/` was copied from https://github.com/NARBEHOUSE/bennyshub on 2026-12-19. If the hub changes, refresh it from there (ACCESSIBILITY.md, `apps/games/games.json` and shared/).
