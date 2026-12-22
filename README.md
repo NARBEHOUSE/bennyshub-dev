@@ -1,80 +1,106 @@
-# bennyshub-dev
+# Build a game for Benny’s Hub
 
-Everything you need to build a switch-accessible game for [Benny's Hub](https://www.bennyshub.com), and nothing you don't. You never need to download all of Benny's Hub. Your game plugs into the real hub's scanning and voice over the web.
+Make a game someone can play independently with one or two switches. You can start with an idea and describe it in everyday language. The kit includes a playable example and connects to [Benny’s Hub](https://www.bennyshub.com) for scanning and speech.
 
-Made by NARBE House. Free and open source (MIT).
+Made by NARBE House. Free and open source under the [MIT license](LICENSE).
 
-## Fastest start: one prompt
+## Choose your starting point
 
-1. Download the Claude desktop app (claude.ai/download) and sign in.
-2. Make a new, empty folder on your computer named `Games`. In Claude, open the **Code** tab and pick that folder.
-3. Paste this, with your game's name:
+| Start here | Choose this if… | What you’ll use |
+| --- | --- | --- |
+| [Claude](#start-with-claude-or-codex) | You already use Claude and want to start with one prompt. | Claude desktop with access to the Code tab |
+| [Codex](CODEX-QUICKSTART.md) | You use ChatGPT or want the guided baseball workshop. | ChatGPT desktop with Codex access |
+| [Local AI](LOCAL-AI-QUICKSTART.md) | You want to run a downloaded model on your own computer. | Ollama with a compatible model and a coding assistant |
 
-> Download a copy of the game starter kit from https://github.com/NARBEHOUSE/bennyshub-dev into a new folder here called [my-game-name]. Help me install anything that's missing. Then open it, read its AGENTS.md, and run the demo game so I can play it.
+**New to this?** Pick the desktop app you already have access to. You only need one path. Local AI takes more setup. Speed and results vary with the model, your computer’s memory and processor, how much project information fits, and the task you give it.
 
-You build and play on your own computer. Nothing goes online until you choose to share.
+All three paths let you work on a copy of the game on your computer. A local project folder alone doesn’t tell you where the AI runs. The demo and your game need internet access for the Hub’s shared tools. Publishing is optional.
 
-**What might get installed.** If your computer doesn't have them yet, Claude will ask to install:
-- **Git**, to download the kit from GitHub.
-- **Python** (or Node.js), to run your game on your computer so you can play it.
-- Later, only if you share your game: the **GitHub CLI**, GitHub's tool for uploading.
+## Start with Claude or Codex
 
-Click Allow when Claude asks. If anything goes wrong, tell Claude what happened ("That didn't work, help me fix it") and it will troubleshoot with you.
+Create an empty folder called `Games`. Open it in **one** of these apps.
 
-## When you're ready to share
+- **Claude** · [Install Claude desktop](https://code.claude.com/docs/en/desktop-quickstart) and sign in. In the **Code** tab, choose **Local → Open folder** and select `Games`.
+- **Codex** · [Install ChatGPT desktop](https://learn.chatgpt.com/docs/quickstart) and sign in. Select **Codex**, open `Games` as a local project and start a chat there. For step-by-step setup without Git, use the [Codex workshop guide](CODEX-QUICKSTART.md).
 
-You'll need a free GitHub account (github.com). Then paste these, one at a time:
+Paste this into the app you chose. Change `my-first-game` to the folder name you want.
 
-> Help me connect you to my GitHub account so you can upload my games. Install anything that's missing.
+```text
+Download a fresh copy of https://github.com/NARBEHOUSE/bennyshub-dev
+into a new folder here called my-first-game. Leave the original
+repository alone. Work inside the new folder. Read AGENTS.md first,
+then GAME.md. Explain any missing software and ask before installing.
+Start a local web server there, open /demo/ and give me the links
+for the demo and my game. Don't edit the demo or publish anything.
+```
 
-> Create a new public repo on my GitHub called [my-game-name], upload this game to it (leave out the demo folder), and turn on GitHub Pages. Then give me the link to play it.
+For future chats, open the new game folder itself so your assistant can find `AGENTS.md`. Then [play the demo](#play-the-demo).
 
-Post the link in the NARBE Discord if you'd like NARBE House to take a look.
+**If the download is blocked**, choose **Code → Download ZIP** on [the starter kit page](https://github.com/NARBEHOUSE/bennyshub-dev). Extract it, open the folder containing `AGENTS.md` in your chosen app and ask it to read the instructions and run the demo. Python 3 or Node.js can serve the game.
 
-## Start a new game by hand
+**Already using GitHub?** You can also choose **Use this template → Create a new repository**. This copies the whole kit, including the demo. Choose a private working copy if you want to keep drafts private. Open your copy in your connected coding environment or clone it to your computer. Publish only the finished game files when you’re ready.
 
-1. On this page, click **Use this template** > **Create a new repository**. Name it after your game (lowercase, with dashes, like `feed-the-monster`) and make it **Public**.
-2. Pick how you want to work:
-   - **On the web (nothing to install):** connect GitHub to Claude, open Claude Code on the web, and choose your new repo.
-   - **On your computer (recommended):** in the Claude desktop app's Code tab, or VS Code with the Claude Code extension, ask Claude to clone your new repo and open the folder.
-3. Follow the three prompts below.
+## Start with local AI
 
-"Use this template" gives you your own fresh copy. Changes you make never touch this repo or Benny's Hub.
+Follow the [local AI guide](LOCAL-AI-QUICKSTART.md) to download a model, connect it to your editor and check where it runs. If your computer struggles, try [brainstorming in local chat](LOCAL-AI-QUICKSTART.md#just-want-to-brainstorm). You can save the design in `GAME.md` and switch tools later.
 
-## The three prompts
+## Play the demo
+
+Open the **/demo/** link for **NARBE Magic Button**. The address ending in **/** without `demo` is where your own game goes. Use the server links instead of double-clicking `index.html`.
+
+1. With **Auto Scan off**, tap **Space** to move the highlight and **Enter** to choose. Try **Fireworks → Magic! → Pause**.
+2. From **Settings**, set **Pause** to **Scan to Pause** and turn **Auto Scan on**. Wait for the highlight and use **Enter alone** to choose **Back** and play again. If you see **Parked**, tap Enter once to start scanning.
+
+## Build your game
+
+Use these prompts in your chosen coding assistant. Replace the words in brackets. If you’re following the [workshop](CODEX-QUICKSTART.md#3-build-one-round), you can use its example instead.
 
 **1. Brainstorm**
-> Read AGENTS.md. I want a switch game called [name] for [who it's for]. Interview me one question at a time until you could fill in GAME.md.
+
+```text
+Read AGENTS.md and GAME.md. I want to make [game idea] for someone
+who enjoys [interest] and uses [one or two switches]. Ask me one
+question at a time. What should the player get to decide?
+```
 
 **2. Design**
-> Fill in GAME.md from our answers. List every screen, its choices, and what each one says out loud.
 
-Read GAME.md yourself before the next step. Fixing a sentence now saves an hour of fixing code later.
+```text
+Fill in GAME.md from our answers. List each screen, the choices
+in scan order and what each says aloud. Show how a player can
+pause, get help and leave with one switch. Let me review it first.
+```
+
+Read [GAME.md](GAME.md). If something needs a fast reaction, decide which part the player should choose and which part the game can handle. In baseball, the player can pick a swing and the game can time the hit.
 
 **3. Build**
-> Build the smallest playable version of GAME.md, using the demo as the pattern. Plan first and show me the plan. Then run it so I can play.
 
-After that, keep going one change at a time: play it, tell Claude what felt wrong in plain words, repeat.
+```text
+Follow AGENTS.md and hub-reference/ACCESSIBILITY.md. Show me a plan
+and wait for my approval. Then build the smallest playable round in
+the top-level index.html, css/ and js/. Use demo/ as the pattern.
+Keep the live Hub scripts in order. Leave demo/ and hub-reference/
+unchanged. Run the game and give me the play link. Don't publish.
+```
 
-## Play it
+Play a round. Tell your assistant what happened and what you expected. Change one thing at a time.
 
-- **On your computer:** ask "Run this so I can play it." Claude starts a small local server and gives you a link like `http://localhost:8000`. (Double-clicking `index.html` won't work.)
-- **On the web:** turn on GitHub Pages (see PUBLISH.md) and open your game's link. It takes a few minutes to update after each change.
+## Test and share
 
-Use only Space and Enter. Space moves, Enter picks. Then try it with Auto Scan on.
+Can the player reach every menu, play, pause, ask for help, change settings, resume and get back to the Hub independently? Try **Space and Enter**, then **Enter alone** with Auto Scan on. Follow the [independent play test](CODEX-QUICKSTART.md#4-test-for-independent-play) and [checklist](CHECKLIST.md). Include a player who uses the intended switches.
 
-## What's in here
+When you’re ready, [prepare a clean copy and publish on GitHub Pages](CODEX-QUICKSTART.md#5-publish-when-ready). Those steps work with any coding assistant. Keep private information, the demo and starter instructions out of the public copy. Retest the live link. [PUBLISH.md](PUBLISH.md) explains how to share it with NARBE House for review.
 
-| File | What it is |
-|---|---|
-| `AGENTS.md` | The rules and wiring your AI assistant follows. Works with Claude, ChatGPT/Codex and other coding assistants. |
-| `CLAUDE.md` | Points Claude to AGENTS.md and GAME.md. |
-| `GAME.md` | Your game's design. You fill it in with your assistant. |
-| `CHECKLIST.md` | Test before you share. |
-| `PUBLISH.md` | How to put your game online and send it to us. |
-| `index.html` | Where your new game goes. Claude builds it here. |
-| `demo/` | NARBE Magic Button, a complete hub game that follows every rule. Play it first; Claude uses it as the pattern. It's left out when you upload. |
-| `hub-reference/` | A read-only snapshot of the hub's rulebook and shared scripts, so your assistant understands what it's plugging into. Not loaded by the game. |
+## What’s in the kit
+
+| File | What it does |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Gives coding assistants the Hub’s rules and setup instructions. |
+| [CLAUDE.md](CLAUDE.md) | Points Claude to the shared instructions and game design. |
+| [GAME.md](GAME.md) | Holds your design, including choices and speech. |
+| [index.html](index.html) | Starts as a placeholder. Your game goes here. |
+| [demo/](demo/) | Contains the playable Magic Button example. |
+| [hub-reference/](hub-reference/) | Holds a read-only copy of the rulebook and scripts. Games load the live scripts from the Hub. |
 
 ## Questions
 
