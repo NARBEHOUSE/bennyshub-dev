@@ -38,7 +38,7 @@ Don't upload anything.
 
 Open the **/demo/** link from Codex. At port 8000, that’s [NARBE Magic Button](http://localhost:8000/demo/). The [game home page](http://localhost:8000/) says “Your new game goes here” until you build. Double-clicking `index.html` won’t run the kit correctly.
 
-**Try two switches first.** Here, one switch sends Space and the other sends Enter. Scanning means moving a highlight through the choices. Use short presses and release each key.
+**Try two switches first.** These examples use the defaults. Space scans and Enter selects. Use the assigned keys if they differ. Scanning means moving a highlight through the choices. Use short presses and release each key.
 
 | At this point | What to do | What to expect |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Work in pairs. One person plays. The other records the first place the player ne
 
 | Run | Set up before starting | During the run |
 | --- | --- | --- |
-| Two switches | Settings → Auto Scan → Off | **Space** moves, **Enter** selects. |
+| Two switches | Settings → Auto Scan → Off. Choose it again to confirm. | **Space** moves, **Enter** selects. |
 | One switch | Settings → Auto Scan → On. Pick a comfortable Scan Speed, 1–5 seconds, default 2. | Wait for the highlight. **Enter only** selects. |
 
 **Repeat this route in both modes.** Start at the opening menu with the mouse out of reach. If you need a hold, a timed hit, Escape or a helper to get through, record a bug.
@@ -123,7 +123,8 @@ Work in pairs. One person plays. The other records the first place the player ne
 
 **Check the details as you go**
 
-- **Input** · Fresh menus start blank. Let a choice pass and check that it returns. Try a tap, then a four-second Enter press on a menu choice. Each should act once on release.
+- **Input** · Fresh menus start blank or parked. Test the default release timing and When you press down. Hold Select on an ordinary menu choice and check that a repeat or release cannot trigger the next choice. Try Taps only on release and reassign both switches. Check that the old keys no longer act. Test a game alongside the Hub on the same origin to share those settings.
+- **Safe exits** · Keep reference material in the game. Test an accidental selection, Cancel and return for each route out of switch control. Intercept the launch when confirming deliberately.
 - **Speech** · Listen for highlights, selections, results and errors. You should still be able to act during speech.
 - **Display** · Check for high contrast, large targets (at least 64 px) and a highlight that changes thickness as well as color. Test mouse and touch separately on every control.
 

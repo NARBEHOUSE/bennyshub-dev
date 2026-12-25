@@ -48,8 +48,9 @@ Follow the [local AI guide](LOCAL-AI-QUICKSTART.md) to download a model, connect
 
 Open the **/demo/** link for **NARBE Magic Button**. The address ending in **/** without `demo` is where your own game goes. Use the server links instead of double-clicking `index.html`.
 
-1. With **Auto Scan off**, tap **Space** to move the highlight and **Enter** to choose. Try **Fireworks → Magic! → Pause**.
-2. From **Settings**, set **Pause** to **Scan to Pause** and turn **Auto Scan on**. Wait for the highlight and use **Enter alone** to choose **Back** and play again. If you see **Parked**, tap Enter once to start scanning.
+1. With the default buttons and **Auto Scan off**, use **Space** to move the highlight and **Enter** to choose. Try **Fireworks → Magic! → Pause**.
+2. In **Settings**, use **Scan to Pause**. Turn **Auto Scan** on. Use **Enter alone** to choose Back and play again. If you see **Parked**, press Enter once to start scanning. To turn Auto Scan off, choose that option again to confirm.
+3. In Benny’s Hub, open **Settings → Switch buttons** to change the keys, choose **When you press down**, or use **Taps only** with release timing. Test the same journey with the new controls. The demo on your own computer uses the settings saved on its own site. To test Hub-wide settings together, serve the game and Hub from the same origin.
 
 ## Build your game
 
@@ -87,7 +88,7 @@ Play a round. Tell your assistant what happened and what you expected. Change on
 
 ## Test and share
 
-Can the player reach every menu, play, pause, ask for help, change settings, resume and get back to the Hub independently? Try **Space and Enter**, then **Enter alone** with Auto Scan on. Follow the [independent play test](CODEX-QUICKSTART.md#4-test-for-independent-play) and [checklist](CHECKLIST.md). Include a player who uses the intended switches.
+Play the full journey from opening menu to a round, Pause, I Need Help, Settings, Continue and Exit Game. Try Scan and Select together, then Auto Scan with only Select. Follow [the checklist](CHECKLIST.md) for remapped buttons, tap modes, voice, focus and safe exits.
 
 When you’re ready, [prepare a clean copy and publish on GitHub Pages](CODEX-QUICKSTART.md#5-publish-when-ready). Those steps work with any coding assistant. Keep private information, the demo and starter instructions out of the public copy. Retest the live link. [PUBLISH.md](PUBLISH.md) explains how to share it with NARBE House for review.
 

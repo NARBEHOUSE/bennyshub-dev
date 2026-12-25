@@ -53,7 +53,7 @@ What is the demo called? Which two keys control it? How can someone
 pause without holding a switch? Show me the files you checked.
 ```
 
-Look for **NARBE Magic Button**, **Space** to move, **Enter** to choose, and **Scan to Pause**. With Auto Scan on, Enter alone should be enough. If the answer is wrong, check the folder and model selection before allowing edits.
+Look for **NARBE Magic Button** and **Scan to Pause**. The default keys are **Space** to move and **Enter** to choose. With Auto Scan on, Select alone should be enough. Repeat with remapped buttons and both timing options when testing alongside the Hub. If the answer is wrong, check the folder and model selection before allowing edits.
 
 While the answer is generating, open a second terminal on the same computer and run this check.
 
@@ -85,7 +85,7 @@ hub-reference/ACCESSIBILITY.md. Explain the smallest fix. Wait for
 my approval. Keep the shared Hub files and demo unchanged.
 ```
 
-A **Parked** indicator can be expected. Tap Enter once to resume scanning. If you can only continue by clicking, record the problem and retest after a fix.
+A **Parked** indicator can be expected. Tap Select once to resume scanning. If you can only continue by clicking, record the problem and retest after a fix.
 
 ## Why results vary
 
