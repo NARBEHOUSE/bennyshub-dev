@@ -29,10 +29,10 @@ Basic (the default): what's in it.
 Advanced: what it adds.
 
 ## Start, end and exit
-How a round starts, how it ends, what happens next.
+How a round starts, how it ends, what happens next. Which scanned choices open something without switch access? Describe the warning, Cancel, confirmation and return for each. List ordinary links outside the scan separately.
 
 ## Look and sound
-Theme, art style, sounds, music.
+Theme, art style, sounds, music. Which files need to download so the whole game plays offline?
 
 ## Not doing (for now)
 Ideas we're saving for later.

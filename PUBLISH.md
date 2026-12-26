@@ -18,8 +18,13 @@ Games hosted under NARBEHOUSE get their own repo, published at `/<repo>/`, and a
   "title": "My Game",
   "description": "One or two short sentences, 120 characters at most.",
   "path": "/my-game/",
-  "onlineOnly": true,
   "image": "images/games/mygame.png",
   "genres": ["Interactive"]
 }
 ```
+
+### Offline play after Hub integration
+
+Every game in the Hub must work without an internet connection or Companion. Keep required engines, modules, fonts, art, sound and levels local. In the published game, include a service worker and generate a complete asset inventory on each release. Follow the [Hub offline library guide](https://github.com/NARBEHOUSE/bennyshub/blob/main/docs/development/OFFLINE-LIBRARY.md). Give the game a stable catalog ID.
+
+In a clean browser profile, open **Install, offline, Companion & data** in the Hub and choose **Download for offline play**. Keep it open until **Ready offline** appears. Disconnect, restart the Hub and launch the game for the first time from its card. Check later scenes, speech, sound and the return to the Hub. Repeat in the installed app on a phone and computer. Check that **Resume download** recovers from interruption and **Check for updates** picks up a new release.

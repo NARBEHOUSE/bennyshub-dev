@@ -18,6 +18,14 @@ Play it yourself first, with the mouse out of reach.
 - [ ] Mouse and touch also work on every button.
 - [ ] Text is big and easy to read, and the highlight is easy to see.
 
+## Leaving switch control
+- [ ] Check each link and button. If it is in the scan and opens something outside switch control, verify the same warning by switch, mouse and touch. The full warning is visible and spoken on opening. It names the destination, explains that scanning stops and says the player may need help to return.
+- [ ] A mistaken selection opens only the warning. Scan only the dialog, Cancel first. Cancel, Back and Escape each return to the same choice. Intercept the launch and verify that separate confirmation opens the destination once.
+- [ ] Ordinary links outside the scan open directly. Check that footer links and setup controls remain outside the scan and that data confirmations still work.
+
+## Offline play after Hub integration
+- [ ] In a fresh profile without Companion, download the library before opening the game. Wait for **Ready offline**, disconnect and reopen the Hub. Start the game from its card, play through a later scene and return. Check phone and computer separately. Record anything still untested.
+
 ## Ask your AI assistant
 - [ ] "Check this game against every rule in AGENTS.md and hub-reference/ACCESSIBILITY.md, and list anything it misses."
 

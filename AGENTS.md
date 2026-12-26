@@ -96,7 +96,8 @@ if (window.parent && window.parent !== window) {
 }
 ```
 
-7. **Warn before a one-way door:** anything a switch user can't get back from (a mouse-only editor, leaving the site) needs a spoken warning dialog, with Cancel first.
+7. **Leaving switch control.** Keep instructions inside the game. Check every link, credit, editor, file picker, new window and native app. Warn if a control in the scan takes the player outside switch control, even when someone clicks or taps it. Show and read the complete warning on opening. Name the destination, say that scanning will stop and explain that returning may require help. Scan only the dialog, with Cancel first and a separate confirmation. Back and Escape cancel and restore the same choice. Test mistaken selection, cancellation and return, then intercept a deliberate launch. Ordinary links outside scanning, such as footer links, open directly. Preserve confirmation for destructive actions.
+8. **Offline play.** Every game in the Hub must work after the library download, without an internet connection or Companion. Keep dependencies and media local and verify the first offline launch from the Hub. See PUBLISH.md for the integration test.
 
 ## Design lessons from Ben
 
@@ -106,7 +107,7 @@ if (window.parent && window.parent !== window) {
 
 ## Better visuals
 
-If the person wants richer graphics, use a JavaScript game library: **Three.js** for 3D (Benny's Fish Mystery is built with it) or **Phaser** for 2D. Load it from a CDN or a copy in the game's own folder, explain the choice in plain words, and keep every rule above: the library draws the game, the hub's shared files still handle scanning and speech. Recorded voiceover (for example from ElevenLabs) goes through `SafeAudio` as audio files.
+If the person wants richer graphics, use a JavaScript game library: **Three.js** for 3D (Benny's Fish Mystery is built with it) or **Phaser** for 2D. Keep a reviewed, licensed copy with the game for offline play, explain the choice in plain words, and keep every rule above: the library draws the game, the hub's shared files still handle scanning and speech. Recorded voiceover (for example from ElevenLabs) goes through `SafeAudio` as audio files.
 
 ## The demo and the new game
 

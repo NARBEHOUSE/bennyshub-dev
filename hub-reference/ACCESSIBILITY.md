@@ -1,13 +1,19 @@
 # Building for Benny's Hub
 
-For the web companion experiment, installation, connection diagnostics, provider
-permissions and data management belong in the collapsed **Settings** area
-at the top of the Hub. These controls use ordinary mouse/keyboard interaction
-and stay outside switch scanning (`data-scan-exclude`). The original Streaming
-editor stays behind its existing mouse/keyboard warning. Keep the player's main flow focused on opening and
-using tools; companion troubleshooting must not become a required scan stop.
-When a companion tool becomes unavailable, preserve work and offer a switch-
-accessible **Back to Hub**, with technical detail inside the settings disclosure.
+**Companion 1.2.1** supports the Hub’s assigned Scan and Select buttons and
+button timing in the playback bar. In Step mode with **When you press down**
+and **Hold for shortcuts** enabled, pressing Scan advances once. Holding it
+for three seconds starts scanning backward. Release stops it. Select never
+repeats. Check the installed version. Version 1.2.0 supports remapping and
+timing without this press-down shortcut. Earlier players use Space and Enter
+on release. See [Companion setup](https://narbehouse.github.io/bennyshub/extension-setup.html)
+for store installation and the separate testing ZIP.
+
+**Install, offline, Companion & data** sits outside the player scan
+(`data-scan-exclude`). Its setup, connection and data controls open directly.
+If a tool disconnects, preserve work and offer a scannable **Back to Hub**.
+The scanned Streaming editor and **Unlock browser** actions need the warning
+in §7. Games and offline downloads work without Companion.
 
 **Read this before you write a line of code for this hub.**
 
@@ -76,11 +82,9 @@ they're working on, pictures of their own family, a course short enough to
 finish in one sitting. **When you build something new here, ask early whether it
 can have an editor.** It is almost always worth it.
 
-**Today's editors need a mouse and keyboard and are not switch‑operable.** That
-is an accepted starting point — they are caregiver tools, and they earn their
-place by what they let a caregiver build. But it makes the way *in* to them
-dangerous for a switch user, so **every editor sits behind a spoken warning
-dialog**. See §7, "Warn before a one‑way door" — that pattern is not optional.
+If an editor needs a mouse or keyboard, a player who reaches it through
+scanning may need help to get back. Warn before opening it from a scanned
+choice. Keep switch-operable editors accessible directly. See §7.
 
 The longer‑term goal is a player building their own content independently.
 
@@ -453,65 +457,37 @@ Save progress as it happens, to `localStorage`. A player who gets tired
 mid‑session should come back to where they were. Access settings are global via
 the shared managers; game progress is the game's own.
 
-### Warn before a one‑way door
+### Leaving switch control
 
-**Any action that takes the player somewhere they cannot get back from with a
-switch must be behind a confirmation.** This is the single most important
-safety pattern in the hub, and it exists because of how scanning fails.
+Keep help and reference material inside the game whenever possible. Audit
+every link, credit, editor, file picker, new window, external app, retry
+and fallback. A mistaken choice can leave a player on a screen they cannot
+operate independently.
 
-A scan cursor moves on its own, or moves on a press the player may not have
-meant. A mis‑timed Enter is not a rare event — it is the normal failure mode of
-switch access. If a mis‑scan lands on a menu item that opens a mouse‑only
-editor, the player is now looking at a screen they cannot operate, cannot exit,
-and did not ask for. Nobody is coming to help unless somebody happens to walk
-past. That is the exact loss of independence this whole hub exists to prevent.
+**Warn when a control in the scan takes the player outside switch control.**
+Apply the same rule whether a switch, click, tap or keyboard activates that
+control. A scanned credit that opens an external website needs a warning.
+An ordinary footer link outside the scan opens directly. Preserve browser
+permission prompts and confirmations for deleting or replacing data.
 
-The editors are the main case. **They need a mouse and keyboard, and are not
-switch‑operable.** Every game that has one already guards it:
-
-| Game | On-screen | Spoken on open |
-| --- | --- | --- |
-| Trivia Master | Full overlay, plain wording | "Warning. Opening the game editor will leave this site." |
-| NARBE Mini Golf | "Mouse Required" card | the entire warning, verbatim |
-| Benny's Word Jumble | "Warning: This feature requires a mouse or touch input…" | "Warning. This feature requires mouse input. Cancel. Proceed." |
-| Benny's Show n Sound | "Continue (mouse needed)" | "The editor needs a mouse and keyboard." |
-| Benny's P3GL | "Mouse needed" card | the entire warning, verbatim |
-| Benny's Matchy Match | `editorWarning` menu state | warns that it needs a mouse and that switch scanning will not work |
-
-Copy this when you add anything similar:
-
-1. **Confirm first, always.** Never let a single select open a mouse‑only
-   screen. Put a dialog in front of it.
-2. **Put the safe option first in the scan order.** Cancel before Continue. If
-   the player mis‑scans *again* inside the warning dialog, the accident should
-   land on the way out, not the way in. Trivia Master, NARBE Mini Golf and
-   Matchy Match put the safe option first.
-3. **Trap the scan inside the dialog.** While the warning is open, the scan list
-   must contain only the dialog's own buttons — a warning you can scan straight
-   past is not a warning. Trivia Master's `getScannables()` is the model: it
-   returns the overlay's items and nothing else while it is visible.
-4. **It must be spoken, the moment the dialog opens.** Not when the player
-   scans onto an option — *on open*. Many players do not read, and for them an
-   unspoken warning is not a weak warning, it is **no warning at all**: they
-   see a screen change they cannot interpret and press their switch again.
-   Speak the consequence before they can act on it.
-5. **Say what will happen, in plain words.** "You will not be able to scan and
-   select with your switch" beats "this feature is advanced." Name the thing
-   they lose — scanning — not the thing the feature is.
-
-Speaking only the option labels is not enough. A player hearing "Continue" and
-"Cancel" has been told there is a choice, but not what makes one of them
-dangerous.
-
-The same applies to anything else that strands a switch user: leaving the site,
-opening a new window, a file picker, or any external tool. If you cannot get
-back with a switch, warn before going in.
+1. Show and speak the entire warning as soon as it opens. For example,
+   “Opening Course Creator will stop switch scanning. You may need someone
+   to help you return to the game.”
+2. Suspend the underlying scan. Scan only the dialog, with **Cancel first**
+   and a separate action such as **Open Course Creator**. The opening press,
+   its release and any repeats must never confirm.
+3. Cancel, Back or Escape returns to the same choice. Make Cancel reachable
+   without a hold or keyboard. Keep ordinary returns to the Hub direct.
+4. Test a mistaken selection and each cancellation path. Intercept the launch
+   and verify one request after deliberate confirmation. Repeat with one
+   switch, two switches, touch and mouse. Verify that controls outside the
+   scan stay out of it and open once without this warning.
 
 ---
 
 ## 8. Per‑game notes
 
-The current web catalog contains **41 games**, verified against `apps/games/games.json`. Section 4 governs their stationary choices; native pause access and gameplay controls vary by game. See §12 for scannable pause routes and their limits. Each `description` in `games.json` and `tools.json` is a card blurb of at most 120 characters: the Hub card shows it under the title and the scan speaks it with the title, so longer text pushed cards out of the grid at the larger text sizes and slowed scanning (`tests/catalog-descriptions.test.cjs`). Details belong in the game's own Help and README, not the card.
+This kit includes **41 game examples** from its December 19 snapshot. See the [current Hub catalog](https://github.com/NARBEHOUSE/bennyshub/blob/main/apps/games/games.json) for all available games. Section 4 governs their stationary choices; native pause access and gameplay controls vary by game. See §12 for scannable pause routes and their limits. Each `description` in `games.json` and `tools.json` is a card blurb of at most 120 characters: the Hub card shows it under the title and the scan speaks it with the title, so longer text pushed cards out of the grid at the larger text sizes and slowed scanning (see the Hub’s catalog description tests). Details belong in the game's own Help and README, not the card.
 
 | Game | In‑game input model |
 | --- | --- |
@@ -745,6 +721,8 @@ hold, the mechanic is not ready to build.
 - [ ] New global controls remain central-only, visible-disabled, with ordinary page scrolling.
 - [ ] Existing gameplay, defaults, timing, difficulty, art and sound remain intact.
 - [ ] Destructive actions require confirmation; exits return to Hub.
+- [ ] Check scanned exits and ordinary links separately as described in §7.
+- [ ] Download the library in a fresh profile without opening the game. At **Ready offline**, disconnect, restart the Hub and play from the game card through a later scene and back. Check the installed app on a phone and computer. See [offline integration](../PUBLISH.md#offline-play-after-hub-integration).
 - [ ] Status/layout stays readable at tablet, narrow and short-window sizes.
 - [ ] Record the actual surfaces tested and engine/device limitations; a page-load check is insufficient.
 - [ ] A person using the intended switch setup tests the complete play path before final release.
@@ -1010,4 +988,4 @@ Future graphics-intensive games must follow the public integration, profile audi
 
 ### Hub-only value cycling
 
-Hub multi-value controls may opt into shared/hub-toggle-cycle.js. A short Enter release advances the value; after the existing Hub hold threshold, a held Enter cycles backward on the same control at the saved scan interval. Release after reversing is consumed. Wait for Speech uses the owned bounded announcement ticket plus a full interval. Cancel on focus/ownership/target loss. This exception is opt-in in the Hub entry point and does not change game holds, keyboard selection, boolean toggles or action buttons.
+The Hub handles its own multi-value controls separately. A short Enter release advances the value; after the existing Hub hold threshold, a held Enter cycles backward on the same control at the saved scan interval. Release after reversing is consumed. Wait for Speech uses the owned bounded announcement ticket plus a full interval. Cancel on focus/ownership/target loss. This exception is opt-in in the Hub entry point and does not change game holds, keyboard selection, boolean toggles or action buttons.

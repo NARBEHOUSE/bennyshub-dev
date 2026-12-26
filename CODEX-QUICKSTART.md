@@ -124,6 +124,7 @@ Work in pairs. One person plays. The other records the first place the player ne
 **Check the details as you go**
 
 - **Input** · Fresh menus start blank. Let a choice pass and check that it returns. Try a tap, then a four-second Enter press on a menu choice. Each should act once on release.
+- **Safe exits** · Check each control in the scan that opens a page or tool without switch access. Try a mistaken selection, listen to the full warning, cancel and return to the same choice. Repeat by touch. Intercept deliberate confirmation. Ordinary links outside the scan open directly.
 - **Speech** · Listen for highlights, selections, results and errors. You should still be able to act during speech.
 - **Display** · Check for high contrast, large targets (at least 64 px) and a highlight that changes thickness as well as color. Test mouse and touch separately on every control.
 
@@ -148,6 +149,8 @@ give me the link and exact steps to check the fix.
 **Test with a switch user.** Invite a player to use their own setup, finish the route and tell you what they’d change. Keep this check pending until they’ve played. A classroom keyboard run covers only part of it.
 
 **Test the Hub connection.** From the standalone link, check that Exit Game opens the Hub. Once NARBE House integrates the game, test **Hub → game → play → pause → settings → exit → Hub** with one switch. Confirm focus returns to the Hub’s Back control and the player can activate it.
+
+**Test offline play after Hub integration.** Use a clean profile without Companion. Download from the Hub before opening the game. At **Ready offline**, disconnect, reopen the Hub, start the game from its card and play through a later scene. Check the return to the Hub.
 
 ## 5. Publish when ready
 
