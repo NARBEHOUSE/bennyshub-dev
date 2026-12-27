@@ -21,6 +21,9 @@ List every screen. For each: the choices on it (five or six at most), in scan or
 | Play | | |
 | Pause | Continue, Restart, Settings, I Need Help, Main Menu, Exit Game | |
 
+## Switch controls
+How will players use Scan and Select, or Select alone with Auto Scan? Describe what happens on press and release. Show how someone can aim, charge, move, pause and go back without holding. Which instructions change when buttons are reassigned?
+
 ## What the player chooses vs. what the game does
 What does the player decide? What plays out on its own, and how does chance come in?
 
@@ -29,7 +32,7 @@ Basic (the default): what's in it.
 Advanced: what it adds.
 
 ## Start, end and exit
-How a round starts, how it ends, what happens next. Which scanned choices open something without switch access? Describe the warning, Cancel, confirmation and return for each. List ordinary links outside the scan separately.
+How a round starts, how it ends, what happens next. List links, editors and file pickers. Mark which controls are in the switch scan. For scanned exits, describe the visible and spoken warning, Cancel, confirmation and return path. Check that unscanned links open directly.
 
 ## Look and sound
 Theme, art style, sounds, music. Which files need to download so the whole game plays offline?

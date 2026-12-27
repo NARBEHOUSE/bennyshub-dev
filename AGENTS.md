@@ -10,48 +10,55 @@ Can the player get from the hub, into this game, through every menu, into play, 
 
 ## How switches reach the game
 
-- Switch 1 sends **Space**. Switch 2 sends **Enter**. Nothing else. There is no third key: no Escape, arrows or letters.
-- Two-switch mode (Auto Scan off, the default): Space moves the highlight, Enter selects.
-- One-switch mode (Auto Scan on): the highlight moves by itself every 1 to 5 seconds, Enter selects.
-- Act on **release**, never on keydown, for menu choices. A press can last four seconds.
-- Mouse and touch must also work on every control (caregivers, touch users, and iOS Switch Control users who send taps, not keys).
+- Scan moves the highlight. Select chooses. Spacebar and Return (Enter) are defaults. A switch that sends a supported keystroke can be reassigned in Hub Settings. Keep letters and digits usable in text fields. A device sending a click can activate a visible control.
+- In Step, each Scan moves one choice. In Auto, the highlight moves on its own every 1 to 5 seconds. Select alone must suffice.
+- Respect Button timing across the game. When you let go is the default. When you press down acts once immediately. With Hold for shortcuts enabled, a deliberate hold can also scan backward, jump to Keyboard suggestions or pause while aiming where supported. Never repeat a selection on key repeat or release.
+- In release mode, Hold and repeat, Hold without repeating and Taps only have different meanings. Hold without repeating keeps single hold shortcuts. Taps only counts one action on release even after a long press. Always provide a way to finish without holding.
+- Mouse and touch must work on visible controls too. Avoid dragging and a second activation from a synthetic click.
 
 ## Use the hub's shared files. Never copy them into the game.
 
-The game loads these live from Benny's Hub, in this order, before any game script. `index.html` already does this; keep the order.
+Load these live from Benny's Hub in this order, before any game script. Follow `demo/index.html` when you replace the root placeholder.
 
 ```html
+<script src="https://narbehouse.github.io/bennyshub/shared/switch-input.js?v=20261225c"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/switch-runtime.js?v=20261225c"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/aim-pause.js?v=20261225"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/shot.js?v=20261225c"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/safe-audio.js"></script>
-<script src="https://narbehouse.github.io/bennyshub/shared/platform.js"></script>
-<script src="https://narbehouse.github.io/bennyshub/shared/scan-status-badge.js"></script>
-<script src="https://narbehouse.github.io/bennyshub/shared/choice-scan.js"></script>
-<script src="https://narbehouse.github.io/bennyshub/shared/choice-scan-adapter.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/platform.js?v=20261225"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/scan-status-badge.js?v=20261225"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/choice-scan.js?v=20261225c"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/choice-scan-adapter.js?v=20261225"></script>
 <link rel="stylesheet" href="https://narbehouse.github.io/bennyshub/shared/scan-status-badge.css">
-<script src="https://narbehouse.github.io/bennyshub/shared/voice-manager.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/voice-manager.js?v=20261225"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/communication-channel.js"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/communication-speech.js"></script>
-<script src="https://narbehouse.github.io/bennyshub/shared/scan-manager.js"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/scan-manager.js?v=20261225"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/ios-audio-fix.js"></script>
 ```
 
-What each gives you (full details in `hub-reference/ACCESSIBILITY.md` section 5, and the source in `hub-reference/shared/`):
+Use the shared APIs below. The implementation reference is in `hub-reference/ACCESSIBILITY.md`.
 
 | Global | Use it for |
 |---|---|
-| `NarbeScanManager` | Auto Scan, scan speed, parking, Space brake, wait-for-speech. The player's settings, shared across every hub game. Subscribe to changes; don't poll. |
+| `NarbeSwitchInput` | Resolve assignments and preferences at render time with `hints()`. Use `menuHint()` and `autoHint()` for visible and spoken guidance. |
+| `NarbeScanManager` | Auto Scan, speed, parking, Scan Brake and Wait for Speech. Subscribe to changes. Use `toggleAutoScan()` and refresh from saved state. Turning Auto Scan off requires another activation on the same control. |
 | `NarbeChoiceScanAdapter` | The easy way to make a scannable menu: give it items with `id`, `label` and `element`, plus `onHighlight` and `onSelect`. |
 | `NarbeVoiceManager` | All speech. `speak(text)`. It owns the voice and TTS on/off; never keep your own copy. |
 | `SafeAudio` | Sound effects. `SafeAudio.preload('select')` with no URL gives a built-in sound. Never use the Web Audio API. |
-| `NarbeCommunicationSpeech` | The "I need help" message in the pause menu: `help()`. |
+| `NarbeCommunicationSpeech` | Use `help(fallback, message)` for the pause menu’s I Need Help action. |
 
 The files in `hub-reference/` are a **read-only snapshot** for you to read and understand. Never load them from the game and never edit them. The live files above are the real ones.
 
 ## Rules every game follows
 
 **Scanning (handled by the shared files if you use the adapter):**
-- Every menu starts with a blank "park" step (-1) with nothing highlighted.
-- Rows you step into loop, with a spoken Back stop at the end.
-- Don't add your own debounce or minimum press length.
+- Ask “If Ben stops pressing, does anything in the game keep happening?” Use a choice scanner for decisions that wait. Keep real-time mechanics separate and suspend controls that no longer own the input.
+- Step has a recurring silent blank with no selection. Auto without parking passes it silently. With parking active, fresh menus open parked. Select starts the scan without choosing. Restore stable IDs on redraw or return.
+- Entered rows use `enterGroup(context, {wrap:true, backStop:true})`. Keep scanning inside the row. A dashed outline and spoken Back return to the same parent row. Read predicted words in display order. The optional row scanning setting for Games and Tools affects only the Hub catalog.
+- Respect the Auto brake and speech timing. The brake uses a dotted outline. Keep the Parked indicator separate. With Wait for Speech, wait for the current label’s completion and one full scan interval. Keep input available.
+- The shared Input Sensitivity guard filters bounce at 50, 100, 200 or 300 ms after release. Add no minimum duration or extra delay. Clear held state after blur, cancellation or a mode change.
 
 **Make the game itself scannable:**
 - Where you can, the choices are things in the game scene, not just menu buttons. In Benny's Fish Mystery the casting spots on the water light up and get scanned, so the player sees what they're choosing.
@@ -59,11 +66,11 @@ The files in `hub-reference/` are a **read-only snapshot** for you to read and u
 
 **Independent play:**
 - The player gets in and out alone: from the hub, into the game, into pause, and back to the hub.
-- Never only a hold. Some players can't hold a switch. Pause and Exit are always choices you can scan to; holding Enter is only a shortcut.
+- Never require a hold. Keep Pause and Exit reachable by tap in every relevant state. Preserve familiar hold controls for players who use them. Use the existing game controls instead of adding a menu for each action.
 - Auto Scan must always work: the highlight moves through the choices by itself and one switch picks.
 
 **Choices, not reflexes:**
-- No timing, reflexes or held presses as the *only* way through. If something is timed, keep the decision and drop the execution (pick the receiver, the game throws at ideal power).
+- Offer an accessible route around timed or precision actions. Automatic charging starts at zero, waits about one second at full power, then falls and repeats. Step by step gives single-tap adjustments. Use existing directional indicators for steering and respect one-switch play.
 - Keep each screen to about five or six choices.
 - Anything that moves by itself gets a speed setting, defaulted to slow.
 - Prefer turn-based and stepwise play. Offer a no-fail mode where it fits.
@@ -83,7 +90,7 @@ Match this. A player who learns one hub game has learned them all.
 
 1. **Main menu:** Play, mode choices, How to Play, Settings, Exit Game.
 2. **Settings** (from the main menu and from pause), in this order: Text to Speech, Voice, game-specific options, Auto Scan (`On: One Switch` / `Off: Two Switches`), Scan Speed (1 to 5 s, default 2 s), Sound Effects, Reset Progress (two-step confirm), Back.
-3. **Pause:** reachable by scanning to a Pause choice (preferred for new games), plus Continue, Restart, Settings, I Need Help, Main Menu, Exit Game.
+3. **Pause** is reachable without holding. Include Continue, I Need Help, Restart, Settings, Main Menu and Exit Game where applicable. Pass a fallback to `NarbeCommunicationSpeech.help(fallback, message)` that returns `NarbeVoiceManager.speak(message, {force:true})` so the request still speaks with menu speech off. See `callForHelp` in the demo.
 4. **Basic and Advanced:** Basic is the default and keeps settings few and simple. Advanced adds control.
 5. **Save progress** to `localStorage` as it happens.
 6. **Exit Game** returns to the hub:
@@ -96,8 +103,9 @@ if (window.parent && window.parent !== window) {
 }
 ```
 
-7. **Leaving switch control.** Keep instructions inside the game. Check every link, credit, editor, file picker, new window and native app. Warn if a control in the scan takes the player outside switch control, even when someone clicks or taps it. Show and read the complete warning on opening. Name the destination, say that scanning will stop and explain that returning may require help. Scan only the dialog, with Cancel first and a separate confirmation. Back and Escape cancel and restore the same choice. Test mistaken selection, cancellation and return, then intercept a deliberate launch. Ordinary links outside scanning, such as footer links, open directly. Preserve confirmation for destructive actions.
-8. **Offline play.** Every game in the Hub must work after the library download, without an internet connection or Companion. Keep dependencies and media local and verify the first offline launch from the Hub. See PUBLISH.md for the integration test.
+7. **Leaving switch control.** Keep instructions inside the game. Audit credit links, websites, editors, new windows, files, pickers and native apps. A control in the scan that leaves switch control needs a warning however it is activated, even by click or tap. Ordinary links outside the scan, such as the Hub footer, open directly. Keep data and permission confirmations. Show and speak the full switch warning on opening. Name the destination, say switch scanning stops there and that the player may need help to return. Restrict scanning to the dialog with Cancel first and separate explicit confirmation. Back or Escape cancels and restores focus. Intercept the launch when testing a deliberate confirmation.
+
+8. **Offline play.** Every catalog game must work after the library download without an internet connection or Companion. Verify the first offline launch from the Hub as described in PUBLISH.md.
 
 ## Design lessons from Ben
 
@@ -107,13 +115,13 @@ if (window.parent && window.parent !== window) {
 
 ## Better visuals
 
-If the person wants richer graphics, use a JavaScript game library: **Three.js** for 3D (Benny's Fish Mystery is built with it) or **Phaser** for 2D. Keep a reviewed, licensed copy with the game for offline play, explain the choice in plain words, and keep every rule above: the library draws the game, the hub's shared files still handle scanning and speech. Recorded voiceover (for example from ElevenLabs) goes through `SafeAudio` as audio files.
+Use existing local libraries and assets when possible. Review dependencies, pin versions and retain licenses. Keep engines, fonts and media local. Use SafeAudio for playback. A graphics-intensive game should inherit Hub quality before rendering and keep controls readable at each quality level.
 
 ## The demo and the new game
 
-- `demo/` is **NARBE Magic Button**, a complete hub game that already follows every rule: menus, settings, pause, I Need Help, scan-to-pause, exit to the hub. It's the demo to play first and the pattern to copy. Play it at `http://localhost:8000/demo/`.
+- `demo/` is NARBE Magic Button. Follow its shared script order, menu, scan-to-pause, help and exit patterns. Leave the demo intact when creating your own game.
 - Build the person's new game at the top level of this folder: `index.html`, `css/`, `js/`. Copy what you need from `demo/` (especially `demo/js/input.js`'s scanning approach and the shared-file `<script>` tags in `demo/index.html`) and change the screens, scenes, sounds and names.
-- `demo/` is not part of their game. Never upload it. Before uploading, delete `demo/` (it can always be downloaded again from bennyshub-dev).
+- Prepare a separate publishing copy of the new game that leaves out `demo/`. Keep the local demo intact.
 
 ## Reference games for bigger ideas
 
@@ -153,10 +161,10 @@ When the person shares their game, their new repo gets the game (`index.html`, `
 - Plan first and show the plan before big changes.
 - One change at a time, then run it so the person can play it.
 - To run it: start a local web server in this folder (for example `python -m http.server 8000`) and give them `http://localhost:8000` (the new game) or `http://localhost:8000/demo/` (the demo). Opening `index.html` straight from a file won't work.
-- Test with Space and Enter only, then with Auto Scan on.
+- Test default and remapped Scan and Select, both timings, Taps only, Auto Scan using Select alone and all options in `CHECKLIST.md`.
 - Before publishing, go through `CHECKLIST.md` and check the game against `hub-reference/ACCESSIBILITY.md`.
 - Ask before changing how the game plays.
 
 ## Keeping the snapshot fresh
 
-`hub-reference/` was copied from https://github.com/NARBEHOUSE/bennyshub on 2026-12-19. If the hub changes, refresh it from there (ACCESSIBILITY.md, `apps/games/games.json` and shared/).
+Refresh the reference from the approved [Hub source](https://github.com/NARBEHOUSE/bennyshub) when its shared controls change. Record the source revision in `hub-reference/README.md`. Include the rulebook, games.json and the shared modules used by the demo. Keep the demo loading live scripts.

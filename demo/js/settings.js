@@ -148,7 +148,11 @@ NMB.Settings = (function () {
         VOLUMES: VOLUMES,
         simpleColor: function () { return SIMPLE_COLORS[settings.simpleColorIndex].color; },
         simpleColorName: function () { return SIMPLE_COLORS[settings.simpleColorIndex].name; },
-        get: function (key) { return settings[key]; },
+        // Keep the saved hold option for regular play. Tap controls must
+        // always be able to reach Pause without a long press.
+        get: function (key) {
+            return key === 'pauseMode' && window.NarbeSwitchInput?.tapEnabled?.() ? 'scan' : settings[key];
+        },
         set: function (key, value) { settings[key] = value; clamp(); save(); },
         toggle: function (key) { settings[key] = !settings[key]; clamp(); save(); return settings[key]; },
         cycle: function (key, length) {

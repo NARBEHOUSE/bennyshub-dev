@@ -269,8 +269,8 @@ NMB.UI = (function () {
         el.root.dataset.screen = name;
         el.root.dataset.pauseMode = S().get('pauseMode');
         el.pauseTip.textContent = scanMode()
-            ? 'Choose Pause, hold Enter, or click or tap Pause to open the menu.'
-            : 'Hold Enter or click or tap Pause to open the menu.';
+            ? 'Choose Pause to open the menu.'
+            : 'Hold ' + window.NarbeSwitchInput.label('select') + ' or tap Pause to open the menu.';
         el.root.dataset.look = S().get('look');
 
         if (name === 'settings') renderSettings();
@@ -380,24 +380,22 @@ NMB.UI = (function () {
 
     /** Printed AND read aloud from these same lines, so the two never drift. */
     function helpLines() {
-        let auto = false;
-        try { auto = !!window.NarbeScanManager.getSettings().autoScan; } catch (e) { /* no scan manager */ }
+        const { auto, scan, select } = window.NarbeSwitchInput.hints();
         const lines = ['Choose *Fireworks*, *Bubbles* or *Flowers*.'];
         if (scanMode()) {
             lines.push(auto ? 'In the game, the highlight moves between *Magic* and *Pause* by itself.'
-                            : 'In the game, *Space* moves the highlight between *Magic* and *Pause*.');
-            lines.push('*Enter* on *Magic* makes magic. *Enter* on *Pause* stops the game.');
+                            : 'In the game, *' + scan + '* moves the highlight between *Magic* and *Pause*.');
+            lines.push('Use *' + select + '* to choose *Magic* or *Pause*.');
         } else {
             lines.push('In the game, *release a switch or key*, or tap the screen, to make magic.');
-            lines.push('*Hold Enter* to pause.');
+            lines.push('Hold *' + select + '* to pause.');
         }
         lines.push('*Fireworks*: bursts, rings and spirals, and shapes like a star, a smiley face or a paw print.');
         lines.push('*Bubbles*: the whale blows bubbles. Some carry a fish, a starfish or a duck, and sometimes a giant bubble floats up.');
         lines.push('*Flowers*: each press grows a flower. A full garden gets a surprise, and the next press clears it for a new one.');
         lines.push('In *Settings*, *Sky Word* spells a name or an age in fireworks.');
         lines.push('*Look: Simple High Contrast* shows one big bright shape on black for each press.');
-        lines.push(auto ? 'In the menus, the highlight moves by itself. *Enter* chooses.'
-                        : 'In the menus, *tap Space* to move the highlight and *hold Space* to go back. *Enter* chooses.');
+        lines.push(window.NarbeSwitchInput.menuHint());
         lines.push('There is no score, no timer and no way to lose.');
         return lines;
     }
@@ -470,11 +468,15 @@ NMB.UI = (function () {
                 after: () => 'Voice, ' + voiceName() + '. This is the voice you will hear.'
             },
             {
-                id: 'pause', label: 'Pause', value: () => scanMode() ? 'Scan to Pause' : 'Hold Enter',
-                action: () => s.set('pauseMode', scanMode() ? 'hold' : 'scan'),
-                after: () => scanMode()
+                id: 'pause', label: 'Pause', value: () => scanMode() ? 'Scan to Pause' : 'Hold ' + window.NarbeSwitchInput.label('select'),
+                action: () => {
+                    if (!window.NarbeSwitchInput?.tapEnabled?.()) s.set('pauseMode', scanMode() ? 'hold' : 'scan');
+                },
+                after: () => window.NarbeSwitchInput?.tapEnabled?.()
+                    ? 'Tap controls keep Pause in the scan. Your hold setting stays saved for regular play.'
+                    : scanMode()
                     ? 'Pause, scan to pause. In the game, the highlight moves between Magic and Pause.'
-                    : 'Pause, hold Enter. In the game, every press makes magic. Hold Enter to pause.'
+                    : 'In the game, every press makes magic. Hold ' + window.NarbeSwitchInput.label('select') + ' to pause.'
             },
             {
                 id: 'skyword', label: 'Sky Word', value: () => s.get('skyWord').trim() || 'Off',
@@ -507,9 +509,7 @@ NMB.UI = (function () {
             {
                 id: 'auto', label: 'Auto Scan', value: () => autoOn() ? 'On — One Switch' : 'Off — Two Switches',
                 action: () => { try { sm().toggleAutoScan(); } catch (e) { /* none */ } },
-                after: () => autoOn()
-                    ? 'Auto scan on. One switch. The highlight moves by itself and Enter chooses.'
-                    : 'Auto scan off. Two switches. Space moves the highlight and Enter chooses.'
+                after: () => window.NarbeSwitchInput.autoHint()
             },
             {
                 id: 'speed', label: 'Scan Speed', value: speedLabel,

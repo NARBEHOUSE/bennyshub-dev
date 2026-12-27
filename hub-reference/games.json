@@ -1,6 +1,28 @@
 {
   "games": [
     {
+      "id": "narbeholidaylightstour",
+      "title": "Holiday Lights Tour",
+      "description": "Stroll through a snowy park at night past 24 giant light displays. Sit back, or choose where to look.",
+      "path": "/narbe-holiday-lights-tour/",
+      "image": "images/games/narbeholidaylightstour.png?v=9a00bd44b8b7",
+      "genres": [
+        "Interactive",
+        "Simulation"
+      ]
+    },
+    {
+      "id": "accessiblesmithsoniantour",
+      "title": "Museum of Discovery",
+      "description": "Explore 58 Smithsonian works in 16 galleries. A virtual museum preview in collaboration with Anthony DeVergillo.",
+      "path": "/bennys-museum-of-discovery/",
+      "image": "images/games/accessiblesmithsoniantour.png?v=dbeeb9dc77e3",
+      "genres": [
+        "Interactive",
+        "Simulation"
+      ]
+    },
+    {
       "id": "bennysspheresplash",
       "title": "Benny's Sphere Splash",
       "description": "An underwater team sport in a giant sphere of water: pass, shoot and tackle, never on a timer. By Bryan R. with NARBE.",
@@ -25,7 +47,7 @@
     {
       "id": "narbekart",
       "title": "NARBE Racer",
-      "description": "Race 24 tracks across six cups, from Skate Park to Saturn’s Rings. Play solo or race a friend in split screen.",
+      "description": "Race 24 tracks across six cups. Try a random Grand Prix, beat your best time or race a friend.",
       "path": "/narbe-racer/",
       "image": "images/games/narberacer.png",
       "genres": [
@@ -49,7 +71,7 @@
       "title": "Benny Says",
       "description": "Watch, listen and repeat the growing pattern each round.",
       "path": "/benny-says/",
-      "image": "images/games/bennysays.png",
+      "image": "images/games/bennysays.png?v=1b6f196e65da",
       "genres": [
         "Memory",
         "Interactive"
@@ -58,9 +80,9 @@
     {
       "id": "bennysbaseball",
       "title": "Benny's Baseball",
-      "description": "Play a full season of baseball by making choices. No quick reactions needed.",
+      "description": "Choose one of nine teams and call the pitches, swings and throws. Play a quick game or a full season.",
       "path": "/bennys-baseball/",
-      "image": "images/games/bennysbaseball.png?v=057ec50ddf48",
+      "image": "images/games/bennysbaseball.png?v=3809175dd53f",
       "genres": [
         "Sports",
         "Strategy"
@@ -80,9 +102,9 @@
     {
       "id": "bennysfootball",
       "title": "Benny's Football",
-      "description": "Pick your team color, call your plays and time your passes through a 16-game season and the playoffs.",
+      "description": "Pick one of ten teams, call your plays and time your passes through a 16-game season and the playoffs.",
       "path": "/bennys-football/",
-      "image": "images/games/bennysfootball.png",
+      "image": "images/games/bennysfootball.png?v=6887270f46e8",
       "genres": [
         "Sports",
         "Strategy"
@@ -115,7 +137,7 @@
       "title": "Benny's Battle Boats",
       "description": "Place your fleet and sink the enemy's ships. Play the computer or challenge a friend in 2-player mode!",
       "path": "/bennys-battle-boats/",
-      "image": "images/games/battleboats.png",
+      "image": "images/games/battleboats.png?v=ba2c4a4523a7",
       "genres": [
         "Strategy",
         "Classic",
@@ -145,11 +167,23 @@
       ]
     },
     {
+      "id": "bennyschess",
+      "title": "Benny's Chess",
+      "description": "Play chess against the computer or a friend on a Classic or Immersive board.",
+      "path": "/bennys-chess/",
+      "image": "images/games/bennyschess.png?v=056651f28d48",
+      "genres": [
+        "Classic",
+        "Board",
+        "Strategy"
+      ]
+    },
+    {
       "id": "bennyscheckers",
-      "title": "Benny's Chess and Checkers",
-      "description": "Play classic chess or checkers against the computer or a friend.",
-      "path": "/bennys-chess-checkers/",
-      "image": "images/games/bennyscheckers.png",
+      "title": "Benny's Checkers",
+      "description": "Jump pieces and crown kings against the computer or a friend in Classic or Immersive play.",
+      "path": "/bennys-checkers/",
+      "image": "images/games/bennyscheckers.png?v=01bb0b1d6ee9",
       "genres": [
         "Classic",
         "Board",
@@ -161,7 +195,7 @@
       "title": "Benny's Connect Four",
       "description": "Drop pieces and get four in a row to win. Play the computer or challenge a friend.",
       "path": "/bennys-connect-four/",
-      "image": "images/games/connectfour.png",
+      "image": "images/games/connectfour.png?v=caf1a03e4f83",
       "genres": [
         "Classic",
         "Board",
@@ -171,9 +205,9 @@
     {
       "id": "bennysmatchymatch",
       "title": "Benny's Matchy Match",
-      "description": "A matching game with competitive and cooperative modes, plus an editor to make your own games!",
+      "description": "Match picture pairs on your own or together. Play a challenge, compete or load a custom pack.",
       "path": "/bennys-matchy-match/",
-      "image": "images/games/bennysmatchymatch.png",
+      "image": "images/games/bennysmatchymatch.png?v=648f78ff56e4",
       "genres": [
         "Memory",
         "Puzzle"
@@ -193,9 +227,9 @@
     {
       "id": "bennystictactoe",
       "title": "Benny's Tic Tac Toe",
-      "description": "Play tic-tac-toe against the computer or a friend.",
+      "description": "Get three in a row against the computer or a friend on a flat board or a 3D wooden board.",
       "path": "/bennys-tic-tac-toe/",
-      "image": "images/games/bennystictactoe.png",
+      "image": "images/games/bennystictactoe.png?v=ab20df17bc76",
       "genres": [
         "Strategy",
         "Classic"
@@ -204,9 +238,9 @@
     {
       "id": "bennysdice",
       "title": "Benny's Dice",
-      "description": "Roll 3D dice with real physics in Free Throw, Yarkle and Fahtzee modes.",
+      "description": "Roll dice in Free Throw, Yarkle or Fahtzee. Choose the 3D table or a simple view with large numbers.",
       "path": "/bennys-dice/",
-      "image": "images/games/bennysdice.png",
+      "image": "images/games/bennysdice.png?v=57dfb88675e9",
       "genres": [
         "Classic",
         "Board"
@@ -217,7 +251,7 @@
       "title": "Benny's Word Jumble",
       "description": "Unscramble the letters to solve each word and move on.",
       "path": "/bennys-word-jumble/",
-      "image": "images/games/bennyswordjumble.png",
+      "image": "images/games/bennyswordjumble.png?v=9aa2186bf769",
       "genres": [
         "Puzzle",
         "Educational"
@@ -228,7 +262,7 @@
       "title": "Elouise's Word Search",
       "description": "Find words hidden sideways, diagonally and backwards. 13 categories, over 1500 words, and an editor for your own lists.",
       "path": "/elouises-word-search/",
-      "image": "images/games/elouiseswordsearch.png",
+      "image": "images/games/elouiseswordsearch.png?v=2f654d9a454c",
       "genres": [
         "Puzzle",
         "Educational"
@@ -237,25 +271,14 @@
     {
       "id": "triviamaster",
       "title": "Trivia Master",
-      "description": "Play trivia, or build your own trivia games with pictures and video.",
+      "description": "Play standard trivia, climb the prize ladder or hunt for stars. Build quizzes with pictures and video.",
       "path": "/trivia-master/",
-      "image": "images/games/triviamaster.png",
+      "image": "images/games/triviamaster.png?v=e9f653a237d8",
       "genres": [
         "Educational",
         "Trivia"
       ],
       "needsServer": true
-    },
-    {
-      "id": "bennysmegaslot",
-      "title": "Benny's Mega Slot",
-      "description": "A casino-style slot machine with bonus modes, lots of themes and big sound effects.",
-      "path": "/bennys-mega-slot/",
-      "image": "images/games/bennysslotmachine.png",
-      "genres": [
-        "Casino",
-        "Arcade"
-      ]
     },
     {
       "id": "pickleballrally",
@@ -273,7 +296,7 @@
       "title": "Benny's Show n Sound",
       "description": "Pick a category, spin the wheel, and hear the name and sound of whatever it lands on.",
       "path": "/bennys-show-n-sound/",
-      "image": "images/games/shownsound.png",
+      "image": "images/games/shownsound.png?v=cad2fcf9f77b",
       "genres": [
         "Interactive",
         "Educational"
@@ -293,9 +316,9 @@
     {
       "id": "narbeanimalfriends",
       "title": "NARBE Animal Friends",
-      "description": "Open the barn, the aquarium or the safari and meet sixty animals, each with something to tell you. Nothing to lose.",
+      "description": "Meet sixty animals at the barn, aquarium and safari. Solve a riddle or play Who’s Missing? and Sound Safari.",
       "path": "/animal-friends/",
-      "image": "images/games/narbeanimalfriends.png",
+      "image": "images/games/narbeanimalfriends.png?v=851312577a1f",
       "genres": [
         "Interactive",
         "Educational"
@@ -359,7 +382,7 @@
       "title": "Switch Stories",
       "description": "Illustrated stories that come to life with each press, with read-aloud, adjustable text and high contrast.",
       "path": "/switch-stories/",
-      "image": "images/games/switchstories.png?v=0dcf06e09e0e",
+      "image": "images/games/switchstories.png?v=e21c1c7eabce",
       "genres": [
         "Interactive",
         "Educational"
@@ -390,9 +413,9 @@
     {
       "id": "narbebuildnbash",
       "title": "NARBE Build n Bash",
-      "description": "Build a house, a rocket, a castle and more block by block, then knock it down with a T. rex or a big sneeze!",
+      "description": "Choose from 22 builds, including a helicopter, windmill and clock tower. Add one block at a time, then knock it down!",
       "path": "/build-n-bash/",
-      "image": "images/games/narbebuildnbash.png",
+      "image": "images/games/narbebuildnbash.png?v=9b55fa7d84c0",
       "genres": [
         "Interactive"
       ]
@@ -413,7 +436,7 @@
       "title": "Ben's Food Court",
       "description": "Run a mall food court: customers order, and you make each order one step at a time. Earn stars to open new restaurants.",
       "path": "/bens-food-court/",
-      "image": "images/games/bensfoodcourt.png?v=f317f620a59d",
+      "image": "images/games/bensfoodcourt.png?v=61819c36f651",
       "genres": [
         "Simulation",
         "Interactive"
@@ -450,6 +473,17 @@
       "genres": [
         "Puzzle",
         "Interactive"
+      ]
+    },
+    {
+      "id": "winterbuilder",
+      "title": "Winter Builder",
+      "description": "Build a snowman, gingerbread man, tree, house, reindeer or snow globe. Pick every detail or get a surprise.",
+      "path": "/winter-builder/",
+      "image": "images/games/winterbuilder.png?v=fdb1ad5da2bf",
+      "genres": [
+        "Interactive",
+        "Simulation"
       ]
     }
   ]
