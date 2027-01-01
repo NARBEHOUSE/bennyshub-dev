@@ -1,5 +1,7 @@
 # Before you share your game
 
+- [ ] Test a Down arrow assignment for Scan and Right arrow for Select. Confirm both twice, reload, then check Step, one-switch Auto Scan, Pause and return. The remaining arrows, Tab and the original Space and Return must stay inactive. Restore the buttons and confirm the arrows become inactive again.
+
 Play the full route from the Hub to the game, into play, through Pause, Help and Settings, and back to the Hub. Put the mouse out of reach for the switch tests.
 
 ## Switch controls
