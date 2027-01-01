@@ -4,6 +4,8 @@ Play the full route from the Hub to the game, into play, through Pause, Help and
 
 ## Switch controls
 
+- [ ] Every player page has `data-switch-only` on its root `html` element. Shared switch input and runtime load before any game input. The game never polls a controller or installs a second keyboard navigation path.
+- [ ] On a menu, a dialog, during play and on pause, try Tab, Shift+Tab, arrows, Escape and unrelated keys. Unassigned keys must leave focus, the scan and gameplay unchanged. Repeat after clicking a button to check that native keyboard activation cannot fire it. Allow typing only in actual text fields and Escape or Back to cancel a handoff warning.
 - [ ] Finish with Auto Scan off using only Scan and Select (Space and Enter by default). Repeat with Auto Scan on using only Select.
 - [ ] Assign two different buttons. Check that the old keys stop acting as switches and the visible and spoken directions name the new ones. Repeat with one reassigned button in Auto Scan.
 - [ ] Try activation on release with all three hold options. Check that taps alone can always complete the game, including Pause and Exit.
@@ -27,10 +29,8 @@ Play the full route from the Hub to the game, into play, through Pause, Help and
 ## Returning safely
 
 - [ ] Exit works in the Hub frame and on a direct game link. Keep learning and reference material inside the game.
-- [ ] Check every link, credit, editor, file picker, new window and native app. When a control in the scan leaves switch control, even by click or tap, the full visible and spoken warning names the destination and explains that scanning stops and help may be needed to return.
+- [ ] Check every in-game link, credit, editor, file picker, new window and native app, including links reached only by click or tap. Before leaving switch control, the full visible and spoken warning names the destination and explains that scanning stops and help may be needed to return. Preserve permission and data confirmations.
 - [ ] Test a mistaken selection. Only the warning scans, Cancel comes first and nothing launches. Cancel, Back and Escape return to the same choice. Test deliberate confirmation separately with the launch intercepted.
-
-- [ ] Ordinary links outside the scan open directly once without a switch warning. Check that they stay out of Step and Auto Scan. Preserve permission and data confirmations.
 
 ## Final checks
 

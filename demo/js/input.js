@@ -3,22 +3,17 @@
  *
  * MENUS (main menu, settings, pause, how to play) follow the hub's shared
  * choice-scan contract through NarbeChoiceScanAdapter:
- *   Space, tap       move the highlight forward - on release
- *   Space, hold      scan backwards, repeating at the player's scan speed
- *   Enter, release   choose what is highlighted
- *   Auto Scan        the highlight moves by itself; Enter chooses
+ *   Scan steps forward, or backward on hold when supported.
+ *   Select chooses the highlight. Auto Scan steps forward on its own.
+ *   The Hub runtime maps the assigned switches to Space and Enter here.
  *
  * PLAY is cause and effect, and has two styles (the Pause setting):
- *   Hold Enter            Releasing Space, Enter, any key or any controller
- *                         button makes magic (including an Xbox Adaptive
- *                         Controller). Mouse/touch taps work immediately.
- *                         Holding a key does not repeat. Holding
- *                         Enter (or controller button A) waits three seconds,
- *                         then fills a ring with four one-second beeps, opening
- *                         Pause after seven seconds. That release does nothing.
+ *   Hold Select           Releasing either switch makes magic.
+ *                         Taps work too. Holding Select opens Pause after
+ *                         seven seconds, with a countdown after three.
  *   Scan to Pause (default) The highlight moves between Magic and Pause, the
  *                         usual scan contract, for a player who cannot hold
- *                         a switch. Holding Enter still pauses too.
+ *                         a switch. Holding Select also pauses.
  *
  * The shared scan manager filters switch bounce and too-quick repeats before
  * any of this sees a key. When it swallows a press it sends
@@ -54,7 +49,7 @@ NMB.Input = (function () {
     function SM() { return window.NarbeScanManager; }
     function scanInterval() { try { return SM().getScanInterval() || 2000; } catch (e) { return 2000; } }
 
-    /** Play in Hold Enter mode: no scan list, every press makes magic. */
+    /** Play in Hold Select mode: no scan list, every press makes magic. */
     function freePlay() {
         return NMB.UI.current() === 'play' && NMB.Settings.get('pauseMode') !== 'scan';
     }
@@ -220,7 +215,7 @@ NMB.Input = (function () {
         cancelSpaceRelease = false;
     }
 
-    // --- hold Enter in play: pause ---------------------------------------------------
+    // --- hold Select in play to pause -------------------------------------------------
 
     function startPauseHold() {
         stopPauseHold();
@@ -252,19 +247,10 @@ NMB.Input = (function () {
     function isEnter(code) { return code === 'Enter' || code === 'NumpadEnter'; }
     function isSwitchKey(code) { return code === 'Space' || isEnter(code); }
 
-    const IGNORED_KEYS = ['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'NumLock', 'ScrollLock', 'ContextMenu'];
-
-    /** Arm a free-play action; only its matching release can make magic. */
-    function freeDown(code, key, repeat, e, token = code) {
-        if (key === 'Escape') {
-            if (e) e.preventDefault();
-            if (!repeat) NMB.Game.pause();
-            return;
-        }
-        if (/^F\d+$/.test(key) || IGNORED_KEYS.indexOf(key) >= 0) return;
-        if (e) e.preventDefault();
-        if (repeat || freeHeld.has(token)) return;
-        freeHeld.add(token);
+    /** Arm a free-play action. Only its matching release can make magic. */
+    function freeDown(code) {
+        if (freeHeld.has(code)) return;
+        freeHeld.add(code);
         if (isEnter(code)) {
             enterHeld = true;
             swallowEnter = false;
@@ -274,8 +260,8 @@ NMB.Input = (function () {
         }
     }
 
-    function freeUp(code, token = code) {
-        if (!freeHeld.delete(token)) return false;
+    function freeUp(code) {
+        if (!freeHeld.delete(code)) return false;
         const swallow = swallowEnter;
         if (isEnter(code)) {
             stopPauseHold();
@@ -330,12 +316,11 @@ NMB.Input = (function () {
 
     function onKeyDown(e) {
         if (!enabled || !windowActive || document.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
-        if (freePlay()) { freeDown(e.code, e.key, e.repeat, e); return; }
-        if (e.key === 'Escape' && NMB.UI.current() === 'play' && !e.repeat) { NMB.Game.pause(); return; }
         if (!isSwitchKey(e.code)) return;
         e.preventDefault();
         if (e.repeat) return;
-        switchDown(e.code);
+        if (freePlay()) freeDown(e.code);
+        else switchDown(e.code);
     }
 
     function onKeyUp(e) {
@@ -370,35 +355,6 @@ NMB.Input = (function () {
         if (choice) choice.cancelInput();
     }
 
-    // --- game controllers ------------------------------------------------------------
-    //
-    // In play, any button release makes magic and holding A pauses. In the menus, A is
-    // Enter (choose) and every other button is Space (next).
-
-    let padPrev = {};
-    function pollPads() {
-        let pads = [];
-        try { pads = navigator.getGamepads ? navigator.getGamepads() : []; } catch (e) { pads = []; }
-        for (const p of pads) {
-            if (!p) continue;
-            const prev = padPrev[p.index] || [];
-            const cur = p.buttons.map(function (b) { return b.pressed; });
-            cur.forEach(function (down, i) {
-                if (!enabled || !windowActive || document.hidden || down === !!prev[i]) return;
-                const code = i === 0 ? 'Enter' : 'Space';
-                const token = 'Pad' + p.index + ':' + i;
-                if (down) {
-                    if (freePlay()) freeDown(code, token, false, null, token);
-                    else switchDown(code);
-                } else if (!freeUp(code, token)) {
-                    switchUp(code);
-                }
-            });
-            padPrev[p.index] = cur;
-        }
-        requestAnimationFrame(pollPads);
-    }
-
     // --- lifecycle -----------------------------------------------------------------------
 
     function init() {
@@ -409,10 +365,6 @@ NMB.Input = (function () {
         window.addEventListener('blur', function () { windowActive = false; clearAll(); });
         window.addEventListener('focus', function () { windowActive = true; });
         document.addEventListener('visibilitychange', function () { if (document.hidden) clearAll(); });
-        window.addEventListener('gamepaddisconnected', function (e) {
-            clearAll();
-            if (e.gamepad) delete padPrev[e.gamepad.index];
-        });
         if (SM() && SM().subscribe) {
             SM().subscribe(function (next) {
                 if (next.autoScan !== previousAuto && spaceHeld) {
@@ -424,7 +376,6 @@ NMB.Input = (function () {
                 syncChoice(false);
             });
         }
-        requestAnimationFrame(pollPads);
     }
 
     /** Suspend all input (used while How to Play is read aloud). */

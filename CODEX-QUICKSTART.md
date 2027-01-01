@@ -111,8 +111,8 @@ Work in pairs. One person plays. The other records the first place the player ne
 
 | Run | Set up before starting | During the run |
 | --- | --- | --- |
-| Two switches | Settings → Auto Scan → Off. Choose it again to confirm. | **Space** moves, **Enter** selects. |
-| One switch | Settings → Auto Scan → On. Pick a comfortable Scan Speed, 1–5 seconds, default 2. | Wait for the highlight. **Enter only** selects. |
+| Two switches | Settings → Auto Scan → Off. Choose it again to confirm. | **Scan** moves the highlight. **Select** chooses. |
+| One switch | Settings → Auto Scan → On. Pick a comfortable Scan Speed, 1–5 seconds, default 2. | Wait for the highlight. Use **Select alone**. |
 
 **Repeat this route in both modes.** Start at the opening menu with the mouse out of reach. If you need a hold, a timed hit, Escape or a helper to get through, record a bug.
 
@@ -124,7 +124,8 @@ Work in pairs. One person plays. The other records the first place the player ne
 **Check the details as you go**
 
 - **Input** · Fresh menus start blank or parked. Test the default release timing and When you press down. Hold Select on an ordinary menu choice and check that a repeat or release cannot trigger the next choice. Try Taps only on release and reassign both switches. Check that the old keys no longer act. Test a game alongside the Hub on the same origin to share those settings.
-- **Safe exits** · Keep reference material in the game. For each scanned choice that leaves switch control, test an accidental selection, the full spoken warning, Cancel and return. Try a tap on the same choice too. Intercept deliberate confirmation. Ordinary links outside scanning open directly.
+- **Keyboard** · Only the assigned switches may control menus and play. Try unassigned keys, Tab, Shift+Tab, arrows and Escape before and after clicking a button. Neither focus nor gameplay should change. Preserve typing inside text fields and Escape to cancel handoff warnings. Check that each player page uses `data-switch-only` on its `html` element and loads the shared runtime before game input. Never add gamepad polling.
+- **Safe exits** · Keep reference material in the game. For every action that leaves switch control, including links reached by touch or mouse, test a mistaken selection, the full visible and spoken warning, Cancel and return. Intercept deliberate confirmation.
 - **Speech** · Listen for highlights, selections, results and errors. You should still be able to act during speech.
 - **Display** · Check for high contrast, large targets (at least 64 px) and a highlight that changes thickness as well as color. Test mouse and touch separately on every control.
 

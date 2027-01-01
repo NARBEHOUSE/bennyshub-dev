@@ -224,12 +224,6 @@ NMB.UI = (function () {
             e.stopPropagation();
             typeKey(key.dataset.key);
         }, true);
-        // A caregiver at a keyboard can simply type.
-        document.addEventListener('keydown', function (e) {
-            if (screen !== 'word' || e.ctrlKey || e.metaKey || e.altKey) return;
-            if (/^[a-z0-9]$/i.test(e.key)) { e.preventDefault(); typeKey(e.key.toUpperCase()); }
-            else if (e.key === 'Backspace') { e.preventDefault(); typeKey('Delete'); }
-        });
 
         // A tap anywhere on the scene during play makes magic; the Pause
         // button opens Pause. Buttons in the scan handle their own clicks.
@@ -387,7 +381,7 @@ NMB.UI = (function () {
                             : 'In the game, *' + scan + '* moves the highlight between *Magic* and *Pause*.');
             lines.push('Use *' + select + '* to choose *Magic* or *Pause*.');
         } else {
-            lines.push('In the game, *release a switch or key*, or tap the screen, to make magic.');
+            lines.push('In the game, *release your switch*, or tap the screen, to make magic.');
             lines.push('Hold *' + select + '* to pause.');
         }
         lines.push('*Fireworks*: bursts, rings and spirals, and shapes like a star, a smiley face or a paw print.');
@@ -420,7 +414,16 @@ NMB.UI = (function () {
             document.removeEventListener('pointerdown', onPress, true);
             NMB.Input.setEnabled(true);
         };
-        const onPress = function () { NMB.Voice.cancel(); release(); };
+        const onPress = function (event) {
+            if (event.type === 'keydown') {
+                if (!['Space', 'Enter', 'NumpadEnter'].includes(event.code)) return;
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                if (event.repeat) return;
+            }
+            NMB.Voice.cancel();
+            release();
+        };
         NMB.Input.setEnabled(false);
         const timer = setTimeout(release, Math.ceil(text.length / 13 * 1000) + 800);
         Promise.resolve(ticket.finished).then(function (r) { if (r && r.reason !== 'timeout') release(); });

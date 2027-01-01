@@ -10,7 +10,12 @@ Can the player get from the hub, into this game, through every menu, into play, 
 
 ## How switches reach the game
 
-- Scan moves the highlight. Select chooses. Spacebar and Return (Enter) are defaults. A switch that sends a supported keystroke can be reassigned in Hub Settings. Keep letters and digits usable in text fields. A device sending a click can activate a visible control.
+**Only the Hub Scan Manager’s assigned switches control keyboard navigation and play.** This includes menus, dialogs, instructions, naming screens, pause and recovery. Reassigning a switch replaces its default everywhere. Use Scan and Select in directions or read the current button names for both the display and speech.
+
+- Never add a second way to move focus or act with the keyboard. Block Tab and Shift+Tab navigation, arrow movement, letter shortcuts, Escape actions and native button activation through the shared runtime. Never poll gamepads or treat any key as a switch.
+- Use the shared choice scanner for menus. In game-specific handlers, accept only switch events routed by the shared runtime. It normalizes the assigned switches to Space and Enter for the demo. A prevented default action suppresses browser behavior and does not mean the switch has already been handled.
+- Allow ordinary typing only inside actual editable fields. A scanned on-screen keyboard follows the same switch rules as any other menu. Escape and Back may cancel a warning about leaving switch control.
+- Scan moves the highlight. Select chooses. Spacebar and Return (Enter) are defaults. A switch that sends a supported keystroke can be reassigned in Hub Settings. A device sending a click can activate a visible control.
 - In Step, each Scan moves one choice. In Auto, the highlight moves on its own every 1 to 5 seconds. Select alone must suffice.
 - Respect Button timing across the game. When you let go is the default. When you press down acts once immediately. With Hold for shortcuts enabled, a deliberate hold can also scan backward, jump to Keyboard suggestions or pause while aiming where supported. Never repeat a selection on key repeat or release.
 - In release mode, Hold and repeat, Hold without repeating and Taps only have different meanings. Hold without repeating keeps single hold shortcuts. Taps only counts one action on release even after a long press. Always provide a way to finish without holding.
@@ -18,24 +23,28 @@ Can the player get from the hub, into this game, through every menu, into play, 
 
 ## Use the hub's shared files. Never copy them into the game.
 
-Load these live from Benny's Hub in this order, before any game script. Follow `demo/index.html` when you replace the root placeholder.
+Mark each player page with `data-switch-only` on the opening `html` element. Load the live files below in order, before any game script registers input. Follow `demo/index.html` when you replace the root placeholder.
 
 ```html
+<!DOCTYPE html>
+<html lang="en" data-switch-only>
+<head>
 <script src="https://narbehouse.github.io/bennyshub/shared/switch-input.js?v=20261225c"></script>
-<script src="https://narbehouse.github.io/bennyshub/shared/switch-runtime.js?v=20261225c"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/switch-runtime.js?v=20270101a"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/aim-pause.js?v=20261225"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/shot.js?v=20261225c"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/safe-audio.js"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/platform.js?v=20261225"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/scan-status-badge.js?v=20261225"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/choice-scan.js?v=20261225c"></script>
-<script src="https://narbehouse.github.io/bennyshub/shared/choice-scan-adapter.js?v=20261225"></script>
+<script src="https://narbehouse.github.io/bennyshub/shared/choice-scan-adapter.js?v=20270101a"></script>
 <link rel="stylesheet" href="https://narbehouse.github.io/bennyshub/shared/scan-status-badge.css">
 <script src="https://narbehouse.github.io/bennyshub/shared/voice-manager.js?v=20261225"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/communication-channel.js"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/communication-speech.js"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/scan-manager.js?v=20261225"></script>
 <script src="https://narbehouse.github.io/bennyshub/shared/ios-audio-fix.js"></script>
+</head>
 ```
 
 Use the shared APIs below. The implementation reference is in `hub-reference/ACCESSIBILITY.md`.
@@ -103,7 +112,7 @@ if (window.parent && window.parent !== window) {
 }
 ```
 
-7. **Leaving switch control.** Keep instructions inside the game. Audit credit links, websites, editors, new windows, files, pickers and native apps. A control in the scan that leaves switch control needs a warning however it is activated, even by click or tap. Ordinary links outside the scan, such as the Hub footer, open directly. Keep data and permission confirmations. Show and speak the full switch warning on opening. Name the destination, say switch scanning stops there and that the player may need help to return. Restrict scanning to the dialog with Cancel first and separate explicit confirmation. Back or Escape cancels and restores focus. Intercept the launch when testing a deliberate confirmation.
+7. **Leaving switch control.** Keep instructions inside the game. Audit credit links, websites, editors, new windows, files, pickers and native apps. Warn before every game action that leaves switch control, including links opened by click or tap outside the scan. Keep data and permission confirmations. Show and speak the full warning on opening. Name the destination, say switch scanning stops there and that the player may need help to return. Mark the active dialog with `data-switch-handoff` and remove the attribute on close. Restrict scanning to the dialog with Cancel first and separate explicit confirmation. Back or Escape cancels and restores the previous choice. Intercept the launch when testing a deliberate confirmation.
 
 8. **Offline play.** Every catalog game must work after the library download without an internet connection or Companion. Verify the first offline launch from the Hub as described in PUBLISH.md.
 
@@ -161,7 +170,7 @@ When the person shares their game, their new repo gets the game (`index.html`, `
 - Plan first and show the plan before big changes.
 - One change at a time, then run it so the person can play it.
 - To run it: start a local web server in this folder (for example `python -m http.server 8000`) and give them `http://localhost:8000` (the new game) or `http://localhost:8000/demo/` (the demo). Opening `index.html` straight from a file won't work.
-- Test default and remapped Scan and Select, both timings, Taps only, Auto Scan using Select alone and all options in `CHECKLIST.md`.
+- Test default and remapped Scan and Select, both timings, Taps only, Auto Scan using Select alone and all options in `CHECKLIST.md`. Unassigned keys and old bindings must leave the highlight, browser focus and game state alone.
 - Before publishing, go through `CHECKLIST.md` and check the game against `hub-reference/ACCESSIBILITY.md`.
 - Ask before changing how the game plays.
 

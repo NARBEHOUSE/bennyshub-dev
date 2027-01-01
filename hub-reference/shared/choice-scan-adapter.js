@@ -87,7 +87,10 @@ window.NarbeChoiceScanAdapter = (function () {
     applySpeechHold();
     const finished = ticket?.finished;
     if (finished && typeof finished.then === 'function') {
-      speechHold.timer = setTimeout(release, SPEECH_HOLD_MAX);
+      // A long-form voice ticket already has a length- and rate-aware watchdog.
+      // Give it time to finish before an automatic choice label replaces it.
+      const deadline = Number.isFinite(ticket.timeoutMs) ? Math.max(SPEECH_HOLD_MAX, ticket.timeoutMs) : SPEECH_HOLD_MAX;
+      speechHold.timer = setTimeout(release, deadline);
       finished.then(release, release);
     } else {
       // No completion to wait on: allow for the words (about 2.6 per second) plus start-up.
@@ -99,7 +102,7 @@ window.NarbeChoiceScanAdapter = (function () {
   function create(options) {
     const manager = options.manager || window.NarbeScanManager;
     let controller = null, contexts = [], stops = [], active = false, updating = false, inputHeld = false;
-    let badge = null, badgeHost = null, quietSpeech = false;
+    let badge = null, badgeHost = null, quietSpeech = false, gap = null;
     const rowOutline = createRowOutline();
     // The app's own held key, or Help's message (see holdForSpeech).
     const applyHold = () => { if (active) controller?.setInputHeld(inputHeld || speechHold.held); };
@@ -160,6 +163,9 @@ window.NarbeChoiceScanAdapter = (function () {
     }
     function sync(next, {fresh=false,restoreId=null}={}) {
       if (!next) {
+        // A game that draws its screen again takes the menu away and gives it back within the same turn (a setting
+        // that shows its new value). That is a redraw; a menu away for longer has really been left.
+        if (active) { const mark=gap={}; setTimeout(()=>{if(gap===mark)gap=null;},0); }
         active=false;
         if (controller) controller.setSuspended(true);
         return false;
@@ -168,14 +174,15 @@ window.NarbeChoiceScanAdapter = (function () {
       const previous=context(),changed=!previous || previous.key!==next.key;
       updating=true;
       if (changed || fresh) {contexts=[next];stops=[false];} else contexts[contexts.length-1]=next;
-      const wasActive=active;active=true;
+      const wasActive=active,redrawn=!wasActive && !!gap && !changed;active=true;gap=null;
       ensure(next);
       if (!wasActive) controller.setSuspended(false);
       // A new menu (another context key) or one coming back after a suspension opens
       // parked when Parking is on, and a redraw of a parked menu stays parked. A redraw
-      // of a running menu, Back and pointer alignment (restoreId) keep scanning.
+      // of a running menu (choosing a setting included: it parks only after going all the way round), Back and
+      // pointer alignment (restoreId) keep scanning.
       const startParked = (restoreId === null || restoreId === undefined) &&
-        (changed || !wasActive || !!controller.getState().parked);
+        (changed || (!wasActive && !redrawn) || !!controller.getState().parked);
       if (changed || fresh) {
         controller.open(next.items,{restoreId,startParked});controller.setInputHeld(inputHeld || speechHold.held);
         if (startParked) parkOnOpen();

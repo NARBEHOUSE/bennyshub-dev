@@ -48,9 +48,11 @@ Follow the [local AI guide](LOCAL-AI-QUICKSTART.md) to download a model, connect
 
 Open the **/demo/** link for **NARBE Magic Button**. The address ending in **/** without `demo` is where your own game goes. Use the server links instead of double-clicking `index.html`.
 
-1. With the default buttons and **Auto Scan off**, use **Space** to move the highlight and **Enter** to choose. Try **Fireworks → Magic! → Pause**.
-2. In **Settings**, use **Scan to Pause**. Turn **Auto Scan** on. Use **Enter alone** to choose Back and play again. If you see **Parked**, press Enter once to start scanning. To turn Auto Scan off, choose that option again to confirm.
+1. With **Auto Scan off**, use **Scan** to move the highlight and **Select** to choose. The defaults are Spacebar and Enter. Try **Fireworks → Magic! → Pause**.
+2. In **Settings**, use **Scan to Pause**. Turn **Auto Scan** on. Use **Select alone** to choose Back and play again. If you see **Parked**, press Select once to start scanning. To turn Auto Scan off, choose that option again to confirm.
 3. In Benny’s Hub, open **Settings → Switch buttons** to change the keys, choose **When you press down**, or use **Taps only** with release timing. Test the same journey with the new controls. The demo on your own computer uses the settings saved on its own site. To test Hub-wide settings together, serve the game and Hub from the same origin.
+
+Only the assigned switches control keyboard play and menus. After reassigning both switches, try the old keys. They should do nothing. Tab and arrows should never move through choices. Mouse and touch still work. When building your game, copy the demo’s `data-switch-only` attribute and load the shared Hub scripts before game input.
 
 ## Build your game
 
